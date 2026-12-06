@@ -1,0 +1,21 @@
+2026-12-06T23:16:41.092778Z  INFO backstitch_godot::tracing: 174: Tracing subscriber initialized
+2026-12-06T23:16:41.092795Z  INFO backstitch_godot::interop::extension: 28: ** on_level_init: Scene
+2026-12-06T23:16:41.094579Z  INFO backstitch_godot::interop::extension: 45: ** on_level_init: Editor
+2026-12-06T23:16:41.165207Z DEBUG backstitch_godot::interop::godot_project: 978: ** GodotProjectPlugin: enter_tree
+2026-12-06T23:16:42.008124Z  INFO backstitch_godot::interop::godot_project: 734: Backstitch config has no project id, not autostarting...
+2026-12-06T23:18:04.915500Z DEBUG backstitch_godot::interop::godot_project: 1025: ** GodotProjectPlugin: exit_tree
+2026-12-06T23:18:05.564724Z  INFO backstitch_godot::interop::extension: 51: ** on_level_deinit: Editor
+2026-12-06T23:18:05.565122Z  INFO backstitch_godot::interop::extension: 69: ** on_level_deinit: Scene
+2026-12-06T23:18:12.680140Z  INFO backstitch_godot::tracing: 174: Tracing subscriber initialized
+2026-12-06T23:18:12.680157Z  INFO backstitch_godot::interop::extension: 28: ** on_level_init: Scene
+2026-12-06T23:18:12.684856Z  INFO backstitch_godot::interop::extension: 45: ** on_level_init: Editor
+2026-12-06T23:18:14.347627Z DEBUG backstitch_godot::interop::godot_project: 978: ** GodotProjectPlugin: enter_tree
+2026-12-06T23:18:15.330606Z  INFO backstitch_godot::interop::godot_project: 734: Backstitch config has no project id, not autostarting...
+2026-12-06T23:18:29.773255Z DEBUG backstitch_godot::interop::godot_project: 1025: ** GodotProjectPlugin: exit_tree
+2026-12-06T23:18:30.276337Z  INFO backstitch_godot::interop::extension: 51: ** on_level_deinit: Editor
+2026-12-06T23:18:30.276654Z  INFO backstitch_godot::interop::extension: 69: ** on_level_deinit: Scene
+2026-12-06T23:18:37.020207Z  INFO backstitch_godot::tracing: 174: Tracing subscriber initialized
+2026-12-06T23:18:37.020225Z  INFO backstitch_godot::interop::extension: 28: ** on_level_init: Scene
+2026-12-06T23:18:37.024820Z  INFO backstitch_godot::interop::extension: 45: ** on_level_init: Editor
+2026-12-06T23:18:38.649775Z DEBUG backstitch_godot::interop::godot_project: 978: ** GodotProjectPlugin: enter_tree
+2026-12-06T23:18:39.580103Z  INFO backstitch_godot::interop::godot_project: 734: Backstitch config has no project id, not autostarting...

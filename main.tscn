@@ -67,12 +67,16 @@ custom_data_layer_0/name = "has_mine"
 custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_1bvp3")
 
-[node name="main" type="Node" unique_id=499736028]
+[node name="MonkeyNode_6416" type="Node" unique_id=499736028]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1299980866]
+position = Vector2(174.56537, 107.1908)
+scale = Vector2(3.2752063, 1.1802553)
 zoom = Vector2(2, 2)
 
 [node name="Layer0" type="TileMapLayer" parent="." unique_id=1860065574]
 use_parent_material = true
+position = Vector2(66.95929, 191.51202)
+scale = Vector2(3.3251836, 2.2336965)
 tile_set = SubResource("TileSet_44kx5")
 script = ExtResource("2_h2yge")
