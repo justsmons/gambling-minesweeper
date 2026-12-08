@@ -74,7 +74,23 @@ func place_mines():
 
 func set_tile_cell(cell_coord:Vector2,cell_type):
 	set_cell(cell_coord,0,CELLS[cell_type])
+func Get_surrounding_cells(cell: Vector2i) -> Array:
+	var surrounding_cells = []
 
+	for x in range(-1, 2):
+		for y in range(-1, 2):
+
+			# Don't include the current cell
+			if x == 0 and y == 0:
+				continue
+
+			var neighbor = cell + Vector2i(x, y)
+
+			# Check if the neighbor is inside the board
+			if neighbor.x >= 0 and neighbor.x < columns and neighbor.y >= 0 and neighbor.y < rows:
+				surrounding_cells.append(neighbor)
+
+	return surrounding_cells
 func on_cell_clicked(cell_coord:Vector2i):
 	if cells_with_mines.any(func(cell):return cell.x == cell_coord.x && cell.y == cell_coord.y):
 		lose(cell_coord)
