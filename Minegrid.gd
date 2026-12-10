@@ -1,0 +1,154 @@
+extends TileMapLayer
+
+
+@export var columns = 16
+@export var rows = 16
+@export var numberOfMines = 20
+
+
+var rng = RandomNumberGenerator.new()
+var randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, columns-1))
+var surroundingCells = []
+var currentMineCount = 0
+var numberOfAdjacentMines = 0
+
+
+const ATLAS_POSITIONS = {
+	"CLOSED": Vector2i(3,2),
+	"HOVER": Vector2i(2,2),
+	"CLEAR": Vector2i(2,0),
+	"MINE": Vector2i(1,2),
+	"EXPLODED_MINE": Vector2i(3,3),
+	"WRONG_MINE": Vector2i(0,0),
+	"FLAG": Vector2i(4,2),
+# ? and faces
+}
+const ATLAS_NUMBER_POSTIONS = {
+	"1": Vector2i(0,2),
+	"2": Vector2i(4,1),
+	"3": Vector2i(3,1),
+	"4": Vector2i(2,1),
+	"5": Vector2i(1,1),
+	"6": Vector2i(0,1),
+	"7": Vector2i(4,0),
+	"8": Vector2i(3,0),
+}
+
+
+#on play
+func _ready():
+	SetUp()
+
+
+#Fills the board with unopened tiles
+func SetUp():
+	for y in columns:
+		for x in rows:
+			set_cell(Vector2i(x,y), 0, ATLAS_POSITIONS["CLOSED"], 0)
+
+
+#handles user input
+func _input(event: InputEvent) -> void:
+	if event.is_action_released("reveal"): # LMB
+		var cellCoords: Vector2i = local_to_map(get_local_mouse_position())
+		if cellCoords.x < 0 or cellCoords.x >= columns or cellCoords.y < 0 or cellCoords.y >= rows:
+			return
+
+		if currentMineCount == 0:
+			placeMines(cellCoords)
+
+		var cellAtlasCoords = get_cell_atlas_coords(cellCoords)
+		if cellAtlasCoords != ATLAS_POSITIONS["CLOSED"]:
+			return
+
+		var tile_data = get_cell_tile_data(cellCoords)
+		var is_mine = tile_data != null and tile_data.get_custom_data("has_regular_mine")
+
+		if is_mine:
+			revealCell(cellCoords, "MINE")
+		else:
+			revealCell(cellCoords, "CLEAR")
+
+	elif event.is_action_released("place_flag"): # RMB
+		var cellCoords: Vector2i = local_to_map(get_local_mouse_position())
+		if cellCoords.x < 0 or cellCoords.x >= columns or cellCoords.y < 0 or cellCoords.y >= rows:
+			return
+
+		var cellAtlasCoords = get_cell_atlas_coords(cellCoords)
+		if cellAtlasCoords == ATLAS_POSITIONS["CLOSED"]:
+			set_cell(cellCoords, 0, ATLAS_POSITIONS["FLAG"], 0)
+		elif cellAtlasCoords == ATLAS_POSITIONS["FLAG"]:
+			set_cell(cellCoords, 0, ATLAS_POSITIONS["CLOSED"], 0)
+
+
+ #LMB, places flag
+func placeFlag(cellCoords: Vector2i) -> void:
+	var atlas = get_cell_atlas_coords(cellCoords)
+	if atlas == ATLAS_POSITIONS["CLOSED"]:
+		set_cell(cellCoords, 0, ATLAS_POSITIONS["FLAG"], 0)
+	elif atlas == ATLAS_POSITIONS["FLAG"]:
+		set_cell(cellCoords, 0, ATLAS_POSITIONS["CLOSED"], 0)
+
+
+ #RMB, reveals clicked cell (and adjacent caves)
+func revealCell(cellCoords: Vector2i, cellType: String) -> void:
+	if cellType == "MINE":
+		set_cell(cellCoords, 0, ATLAS_POSITIONS["EXPLODED_MINE"], 0)
+		# lose life
+		return
+
+	if get_cell_atlas_coords(cellCoords) != ATLAS_POSITIONS["CLOSED"]:
+		return
+
+	var neighbors = getSurroundingCells3x3(cellCoords)
+	var adjacent_mines := 0
+
+	for pos in neighbors:
+		var tile_data := get_cell_tile_data(pos)
+		if tile_data != null and tile_data.get_custom_data("has_regular_mine"):
+			adjacent_mines += 1
+
+	if adjacent_mines > 0:
+		set_cell(cellCoords, 0, ATLAS_NUMBER_POSTIONS.values()[adjacent_mines - 1], 0)
+		return
+
+	set_cell(cellCoords, 0, ATLAS_POSITIONS["CLEAR"], 0)
+
+	for pos in neighbors:
+		if get_cell_atlas_coords(pos) == ATLAS_POSITIONS["CLOSED"]:
+			revealCell(pos, "CLEAR")
+
+
+#avoidCell and first 2 lines makes sure the user does not click on a mine at first
+#places mines randomly across the board (horribly inefficient prolly but it works)
+func placeMines(avoidCell):
+	var cellsWithMines = [avoidCell]
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			cellsWithMines.append(Vector2i(avoidCell.x + x, avoidCell.y + y))
+	
+	while randomCellPos==avoidCell:
+		randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, columns-1))
+	
+	while currentMineCount < numberOfMines:
+		if not cellsWithMines.has(randomCellPos):
+			erase_cell(randomCellPos)
+			set_cell(randomCellPos, 0, ATLAS_POSITIONS["CLOSED"],1) #assigns custom data has_regular_mine
+			cellsWithMines.append(randomCellPos)
+			currentMineCount += 1
+			randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, columns-1))
+		else:
+			randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, columns-1))
+
+
+# indexes surrounding mines
+func getSurroundingCells3x3(cellCoords):
+	var coords_list = []
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			if x == 0 and y == 0:
+				continue
+			var target := Vector2i(cellCoords.x + x, cellCoords.y + y)
+			if target.x >= 0 and target.x < columns and target.y >= 0 and target.y < rows:
+				coords_list.append(target)
+	return coords_list
