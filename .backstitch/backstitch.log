@@ -756,3 +756,21 @@
 2026-12-10T16:12:36.110722Z  INFO backstitch_godot::interop::extension: 45: ** on_level_init: Editor
 2026-12-10T16:12:48.891653Z  INFO backstitch_godot::interop::extension: 51: ** on_level_deinit: Editor
 2026-12-10T16:12:48.891941Z  INFO backstitch_godot::interop::extension: 69: ** on_level_deinit: Scene
+2026-12-10T16:41:43.803371Z DEBUG backstitch_godot::interop::godot_project: 1025: ** GodotProjectPlugin: exit_tree
+2026-12-10T16:41:44.871600Z  INFO backstitch_godot::interop::extension: 51: ** on_level_deinit: Editor
+2026-12-10T16:41:44.873240Z  INFO backstitch_godot::interop::extension: 69: ** on_level_deinit: Scene
+2026-12-11T14:20:25.630653Z  INFO backstitch_godot::tracing: 174: Tracing subscriber initialized
+2026-12-11T14:20:25.630679Z  INFO backstitch_godot::interop::extension: 28: ** on_level_init: Scene
+2026-12-11T14:20:25.643589Z  INFO backstitch_godot::interop::extension: 45: ** on_level_init: Editor
+2026-12-11T14:20:28.875617Z DEBUG backstitch_godot::interop::godot_project: 978: ** GodotProjectPlugin: enter_tree
+2026-12-11T14:20:31.393098Z  INFO backstitch_godot::interop::godot_project: 734: Backstitch config has no project id, not autostarting...
+2026-12-11T14:20:42.624421Z  INFO backstitch_godot::tracing: 174: Tracing subscriber initialized
+2026-12-11T14:20:42.624441Z  INFO backstitch_godot::interop::extension: 28: ** on_level_init: Scene
+2026-12-11T14:20:42.632286Z  INFO backstitch_godot::interop::extension: 45: ** on_level_init: Editor
+2026-12-11T14:20:53.725997Z  INFO backstitch_godot::interop::extension: 51: ** on_level_deinit: Editor
+2026-12-11T14:20:53.726262Z  INFO backstitch_godot::interop::extension: 69: ** on_level_deinit: Scene
+2026-12-11T14:25:06.842766Z  INFO backstitch_godot::tracing: 174: Tracing subscriber initialized
+2026-12-11T14:25:06.842784Z  INFO backstitch_godot::interop::extension: 28: ** on_level_init: Scene
+2026-12-11T14:25:06.848573Z  INFO backstitch_godot::interop::extension: 45: ** on_level_init: Editor
+2026-12-11T14:25:50.970657Z  INFO backstitch_godot::interop::extension: 51: ** on_level_deinit: Editor
+2026-12-11T14:25:50.970910Z  INFO backstitch_godot::interop::extension: 69: ** on_level_deinit: Scene

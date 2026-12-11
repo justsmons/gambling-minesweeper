@@ -1,9 +1,9 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796901920
+::res://::1796998829
 boardscriptv2.gd::GDScript::8634583200986963398::1796735874::0::1::::<>NinePatchRect<><>0<>0<><>::
 layer_0.gd::GDScript::3600895372729108678::1796542216::0::1::::<>TileMapLayer<><>0<>0<><>::
-main.tscn::PackedScene::1502144553939474013::1796901211::0::1::::<><><>0<>0<><>::uid://dn3hqp0fbs8io::::res://Minesweeper_Atlas.png<>uid://c2rvolw1hha31::::res://Minegrid.gd<>uid://bqo7vr3f6f3i6::::res://Assets/3dthingy.png<>uid://bt3vd03rim2ds::::res://Assets/face_happy.png<>uid://2vjw6hdcm6v8::::res://Assets/reverse3dthingy.png
-Minegrid.gd::GDScript::6704335238328357178::1796901567::0::1::::<>TileMapLayer<><>0<>0<><>::
+main.tscn::PackedScene::1502144553939474013::1796920707::0::1::::<><><>0<>0<><>::uid://dn3hqp0fbs8io::::res://Minesweeper_Atlas.png<>uid://c2rvolw1hha31::::res://Minegrid.gd<>uid://bqo7vr3f6f3i6::::res://Assets/3dthingy.png<>uid://bt3vd03rim2ds::::res://Assets/face_happy.png<>uid://2vjw6hdcm6v8::::res://Assets/reverse3dthingy.png
+Minegrid.gd::GDScript::6704335238328357178::1796920903::0::1::::<>TileMapLayer<><>0<>0<><>::
 minesweeperthihng.tres::StyleBoxFlat::222254638010466993::1796735576::0::1::::<><><>0<>0<><>::
 Minesweeper_Atlas.png::CompressedTexture2D::8129974013838863394::1796735559::1796541841::1::::<><><>0<>0<>dfe8285518c4e57764d9d3f52f5da63f<>res://.godot/imported/Minesweeper_Atlas.png-cb7dc460d23626ec8c1098535e2a82ab.ctex::
 README.md::MarkdownFile::-1::1796557796::0::1::::<><><>0<>0<><>::
@@ -12,7 +12,7 @@ tile_map_layer.gd::GDScript::8896872246963466851::1796739466::0::1::::<>TileMapL
 ::res://addons/backstitch/::1796598999
 Backstitch.gdextension::GDExtension::5783067813185791391::1796598998::0::1::::<><><>0<>0<><>::
 plugin.cfg::ConfigFile::-1::1796598996::0::1::::<><><>0<>0<><>::
-::res://addons/backstitch/bin/::1796901916
+::res://addons/backstitch/bin/::1796998820
 ::res://addons/backstitch/bin/libbackstitch_godot.macos.framework/::1796598999
 ::res://addons/backstitch/bin/libbackstitch_godot.macos.framework/Resources/::1796598999
 ::res://addons/backstitch/public/::1796598998
@@ -52,8 +52,8 @@ StatusWarning.svg::DPITexture::2897083735122599691::1796598997::1796735657::1:::
 Tools.svg::DPITexture::3649038243258695777::1796598996::1796735657::1::::<><><>0<>0<>05217c7af0adc099491624dde6697293<>res://.godot/imported/Tools.svg-49431f89340fd449558ee67f0a671e92.dpitex::
 UndoRedo24.svg::DPITexture::8421789618902302726::1796598997::1796599001::1::::<><><>0<>0<>0ee3df2775c945e8fcae70ac0ac4af9c<>res://.godot/imported/UndoRedo24.svg-d51368a0c1c4270ddf0c48093c6b4711.dpitex::
 UndoRedo.svg::DPITexture::8138672110978967717::1796598996::1796599001::1::::<><><>0<>0<>29c2dd252c2c7ecfe84868d179ed4588<>res://.godot/imported/UndoRedo.svg-6bc1d64f059d565a6912eb1e9e7f95ae.dpitex::
-::res://addons/backstitch/public/resources/::1796901211
-diff_editor_theme.tres::Theme::528120737601850229::1796901211::0::1::::<><><>0<>0<><>::
+::res://addons/backstitch/public/resources/::1796914173
+diff_editor_theme.tres::Theme::528120737601850229::1796914173::0::1::::<><><>0<>0<><>::
 highlight_shader.gdshader::Shader::6096556630360830384::1796598998::0::1::::<><><>0<>0<><>::
 loading_circle.gdshader::Shader::500731399030833160::1796598998::0::1::::<><><>0<>0<><>::
 loading_circle.tres::ShaderMaterial::8307040667277909556::1796598998::0::1::::<><><>0<>0<><>::uid://hes8c1f5vbr1::::res://addons/backstitch/public/resources/loading_circle.gdshader

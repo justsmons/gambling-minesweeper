@@ -49,45 +49,43 @@ func SetUp():
 
 #handles user input
 func _input(event: InputEvent) -> void:
+	var cellCoords: Vector2i = local_to_map(get_local_mouse_position())
+	if cellCoords.x < 0 or cellCoords.x >= columns or cellCoords.y < 0 or cellCoords.y >= rows:
+		return
+	
 	if event.is_action_released("reveal"): # LMB
-		var cellCoords: Vector2i = local_to_map(get_local_mouse_position())
-		if cellCoords.x < 0 or cellCoords.x >= columns or cellCoords.y < 0 or cellCoords.y >= rows:
-			return
-
 		if currentMineCount == 0:
 			placeMines(cellCoords)
-
 		var cellAtlasCoords = get_cell_atlas_coords(cellCoords)
 		if cellAtlasCoords != ATLAS_POSITIONS["CLOSED"]:
 			return
-
 		var tile_data = get_cell_tile_data(cellCoords)
 		var is_mine = tile_data != null and tile_data.get_custom_data("has_regular_mine")
-
 		if is_mine:
 			revealCell(cellCoords, "MINE")
 		else:
 			revealCell(cellCoords, "CLEAR")
 
 	elif event.is_action_released("place_flag"): # RMB
-		var cellCoords: Vector2i = local_to_map(get_local_mouse_position())
-		if cellCoords.x < 0 or cellCoords.x >= columns or cellCoords.y < 0 or cellCoords.y >= rows:
-			return
-
-		var cellAtlasCoords = get_cell_atlas_coords(cellCoords)
-		if cellAtlasCoords == ATLAS_POSITIONS["CLOSED"]:
-			set_cell(cellCoords, 0, ATLAS_POSITIONS["FLAG"], 0)
-		elif cellAtlasCoords == ATLAS_POSITIONS["FLAG"]:
-			set_cell(cellCoords, 0, ATLAS_POSITIONS["CLOSED"], 0)
+		placeFlag(cellCoords)
 
 
  #LMB, places flag
 func placeFlag(cellCoords: Vector2i) -> void:
 	var atlas = get_cell_atlas_coords(cellCoords)
-	if atlas == ATLAS_POSITIONS["CLOSED"]:
-		set_cell(cellCoords, 0, ATLAS_POSITIONS["FLAG"], 0)
-	elif atlas == ATLAS_POSITIONS["FLAG"]:
-		set_cell(cellCoords, 0, ATLAS_POSITIONS["CLOSED"], 0)
+	var tile_data = get_cell_tile_data(cellCoords)
+	var is_mine = tile_data != null and tile_data.get_custom_data("has_regular_mine")
+	if is_mine:
+		if atlas == ATLAS_POSITIONS["CLOSED"]:
+			set_cell(cellCoords, 0, ATLAS_POSITIONS["FLAG"], 1)
+		elif atlas == ATLAS_POSITIONS["FLAG"]:
+			set_cell(cellCoords, 0, ATLAS_POSITIONS["CLOSED"], 1)
+			
+	if not is_mine:
+		if atlas == ATLAS_POSITIONS["CLOSED"]:
+			set_cell(cellCoords, 0, ATLAS_POSITIONS["FLAG"], 0)
+		elif atlas == ATLAS_POSITIONS["FLAG"]:
+			set_cell(cellCoords, 0, ATLAS_POSITIONS["CLOSED"], 0)
 
 
  #RMB, reveals clicked cell (and adjacent caves)
