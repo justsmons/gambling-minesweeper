@@ -12,9 +12,38 @@ var randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, colu
 var surroundingCells = []
 var currentMineCount = 0
 var numberOfAdjacentMines = 0
+
 @onready var panel: Panel = $"../../Panel"
 @onready var nine_patch_rect: NinePatchRect = $"../../NinePatchRect"
 @onready var nine_patch_rect_2: NinePatchRect = $"../../NinePatchRect2"
+
+
+const ATLAS_POSITIONS = {
+	"CLOSED": Vector2i(0,3),
+	"CLEAR": Vector2i(2,0),
+	"MINE": Vector2i(3,2),
+	"EXPLODED_MINE": Vector2i(1,4),
+	"WRONG_MINE": Vector2i(0,0),
+	"FLAG": Vector2i(1,3),
+# ? and faces
+}
+const ATLAS_NUMBER_POSTIONS = {
+	"1": Vector2i(2,2),
+	"2": Vector2i(1,2),
+	"3": Vector2i(0,2),
+	"4": Vector2i(3,1),
+	"5": Vector2i(2,1),
+	"6": Vector2i(1,1),
+	"7": Vector2i(0,1),
+	"8": Vector2i(3,0),
+}
+
+
+#on play
+func _ready():
+	SetUp()
+
+
 func update_background():
 	var background_width = (21 * rows) + 20+6
 	var background_height = (21 * (columns+1)) + 60+3+10
@@ -34,31 +63,6 @@ func update_background():
 		board_width2,
 		board_height2
 	)
-const ATLAS_POSITIONS = {
-	"CLOSED": Vector2i(3,2),
-	"HOVER": Vector2i(2,2),
-	"CLEAR": Vector2i(2,0),
-	"MINE": Vector2i(1,2),
-	"EXPLODED_MINE": Vector2i(3,3),
-	"WRONG_MINE": Vector2i(0,0),
-	"FLAG": Vector2i(4,2),
-# ? and faces
-}
-const ATLAS_NUMBER_POSTIONS = {
-	"1": Vector2i(0,2),
-	"2": Vector2i(4,1),
-	"3": Vector2i(3,1),
-	"4": Vector2i(2,1),
-	"5": Vector2i(1,1),
-	"6": Vector2i(0,1),
-	"7": Vector2i(4,0),
-	"8": Vector2i(3,0),
-}
-
-
-#on play
-func _ready():
-	SetUp()
 
 
 #Fills the board with unopened tiles
@@ -68,6 +72,7 @@ func SetUp():
 			set_cell(Vector2i(x,y), 0, ATLAS_POSITIONS["CLOSED"], 0)
 	update_background()
 
+
 #handles user input
 func _input(event: InputEvent) -> void:
 	var cellCoords: Vector2i = local_to_map(get_local_mouse_position())
@@ -75,8 +80,10 @@ func _input(event: InputEvent) -> void:
 		return
 	
 	if event.is_action_released("reveal"): # LMB
-		if currentMineCount == 0:
+		if currentMineCount == 0 && numberOfMines<=rows*columns:
 			placeMines(cellCoords)
+		elif numberOfMines>rows*columns:
+			print("Too many mines!!!!!!!!")
 		var cellAtlasCoords = get_cell_atlas_coords(cellCoords)
 		if cellAtlasCoords != ATLAS_POSITIONS["CLOSED"]:
 			return
