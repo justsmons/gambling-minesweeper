@@ -1,0 +1,5 @@
+# Godot generated files
+.godot/
+
+# Backstitch logs
+.backstitch/*.log
