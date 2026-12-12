@@ -4,8 +4,6 @@
 [ext_resource type="Script" uid="uid://pre61srjrmtk" path="res://zoom.gd" id="1_272bh"]
 [ext_resource type="Script" uid="uid://c2rvolw1hha31" path="res://Minegrid.gd" id="2_7mycd"]
 [ext_resource type="Texture2D" uid="uid://bqo7vr3f6f3i6" path="res://Assets/3dthingy.png" id="2_lquwl"]
-[ext_resource type="Texture2D" uid="uid://bt3vd03rim2ds" path="res://Assets/face_happy.png" id="3_7mycd"]
-[ext_resource type="Texture2D" uid="uid://2vjw6hdcm6v8" path="res://Assets/reverse3dthingy.png" id="4_272bh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_272bh"]
 texture = ExtResource("1_7mycd")
@@ -47,6 +45,7 @@ separation = Vector2i(8, 8)
 5:3/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_wvgvw"]
+tile_size = Vector2i(21, 21)
 custom_data_layer_0/name = "has_regular_mine"
 custom_data_layer_0/type = 1
 sources/0 = SubResource("TileSetAtlasSource_272bh")
@@ -66,21 +65,25 @@ script = ExtResource("1_272bh")
 [node name="Control" type="Control" parent="." unique_id=1748709723]
 layout_mode = 3
 anchors_preset = 0
-offset_left = -32.0
-offset_top = -27.0
-offset_right = 443.0
-offset_bottom = 446.0
+offset_left = -20.0
+offset_top = -35.0
+offset_right = 455.0
+offset_bottom = 438.0
 metadata/_edit_use_anchors_ = true
 
 [node name="board" type="Node" parent="Control" unique_id=336483210]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Control/board" unique_id=1951222645]
-position = Vector2(31, 93)
+position = Vector2(43, 85)
 tile_set = SubResource("TileSet_wvgvw")
 script = ExtResource("2_7mycd")
+columns = 32
+rows = 32
 
 [node name="Panel" type="Panel" parent="Control" unique_id=1936517896]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
+anchor_bottom = -0.010570824
 offset_left = 50.0
 offset_top = 42.0
 offset_right = 412.0
@@ -108,24 +111,6 @@ offset_top = 55.0
 offset_right = 402.0
 offset_bottom = 111.0
 texture = ExtResource("2_lquwl")
-patch_margin_left = 3
-patch_margin_top = 3
-patch_margin_right = 3
-patch_margin_bottom = 3
-metadata/_edit_use_anchors_ = true
-
-[node name="FaceHappy" type="Sprite2D" parent="Control" unique_id=1218136597]
-position = Vector2(230.75, 82.74999)
-scale = Vector2(2.9687493, 2.9687493)
-texture = ExtResource("3_7mycd")
-
-[node name="NinePatchRect3" type="NinePatchRect" parent="Control" unique_id=264603828]
-layout_mode = 0
-offset_left = 210.75
-offset_top = 62.749992
-offset_right = 250.75
-offset_bottom = 102.74999
-texture = ExtResource("4_272bh")
 patch_margin_left = 3
 patch_margin_top = 3
 patch_margin_right = 3

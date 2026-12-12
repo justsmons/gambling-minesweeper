@@ -5,14 +5,35 @@ extends TileMapLayer
 @export var rows = 16
 @export var numberOfMines = 20
 
-
+var background_width = (21 * rows) + 20
+var background_height = (21 * columns) + 63
 var rng = RandomNumberGenerator.new()
 var randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, columns-1))
 var surroundingCells = []
 var currentMineCount = 0
 var numberOfAdjacentMines = 0
-
-
+@onready var panel: Panel = $"../../Panel"
+@onready var nine_patch_rect: NinePatchRect = $"../../NinePatchRect"
+@onready var nine_patch_rect_2: NinePatchRect = $"../../NinePatchRect2"
+func update_background():
+	var background_width = (21 * rows) + 20+6
+	var background_height = (21 * (columns+1)) + 60+3+10
+	var board_width1 = 21*rows + 3+1
+	var board_height1 = 21*columns + 3+1
+	var board_width2 = 21*rows + 3
+	var board_height2 = 56.0
+	panel.size = Vector2(
+		background_width,
+		background_height
+	)
+	nine_patch_rect.size = Vector2(
+		board_width1,
+		board_height1
+	)
+	nine_patch_rect_2.size = Vector2(
+		board_width2,
+		board_height2
+	)
 const ATLAS_POSITIONS = {
 	"CLOSED": Vector2i(3,2),
 	"HOVER": Vector2i(2,2),
@@ -45,7 +66,7 @@ func SetUp():
 	for y in columns:
 		for x in rows:
 			set_cell(Vector2i(x,y), 0, ATLAS_POSITIONS["CLOSED"], 0)
-
+	update_background()
 
 #handles user input
 func _input(event: InputEvent) -> void:
