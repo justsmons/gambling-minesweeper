@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://pre61srjrmtk" path="res://zoom.gd" id="1_272bh"]
 [ext_resource type="Script" uid="uid://c2rvolw1hha31" path="res://Minegrid.gd" id="2_7mycd"]
 [ext_resource type="Texture2D" uid="uid://bqo7vr3f6f3i6" path="res://Assets/3dthingy.png" id="2_lquwl"]
+[ext_resource type="Script" uid="uid://d0n4bh6ed6ltm" path="res://HealthBar.gd" id="5_lquwl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
 texture = ExtResource("1_7mycd")
@@ -104,6 +105,29 @@ sources/0 = SubResource("TileSetAtlasSource_1bvp3")
 bg_color = Color(0.5944807, 0.59448063, 0.59448063, 1)
 corner_detail = 1
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7mycd"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
+bg_color = Color(1, 0, 0.1882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg77c"]
+bg_color = Color(0.12955844, 0.1295585, 0.12955838, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 0.27450982)
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycdy4"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lquwl"]
+font_size = 10
+font_color = Color(0.6955032, 0.6955031, 0.6955031, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
 [node name="MonkeyNode_6416" type="Node" unique_id=499736028]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1299980866]
@@ -123,7 +147,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="board" type="Node" parent="Control" unique_id=336483210]
 
-[node name="TileMapLayer" type="TileMapLayer" parent="Control/board" unique_id=1951222645]
+[node name="Minegrid" type="TileMapLayer" parent="Control/board" unique_id=1951222645]
 position = Vector2(43, 85)
 tile_set = SubResource("TileSet_n7nr2")
 script = ExtResource("2_7mycd")
@@ -165,3 +189,54 @@ patch_margin_top = 3
 patch_margin_right = 3
 patch_margin_bottom = 3
 metadata/_edit_use_anchors_ = true
+
+[node name="HealthBar" type="ProgressBar" parent="Control/NinePatchRect2" unique_id=327874861 node_paths=PackedStringArray("mineGrid", "healthDisplay")]
+z_index = 1
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -105.0
+offset_top = -7.0
+offset_right = -11.0
+offset_bottom = 6.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_7mycd")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5vw27")
+value = 60.0
+show_percentage = false
+script = ExtResource("5_lquwl")
+mineGrid = NodePath("../../board/Minegrid")
+healthDisplay = NodePath("Label")
+
+[node name="DamageBar" type="ProgressBar" parent="Control/NinePatchRect2/HealthBar" unique_id=1328757460]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_dg77c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ycdy4")
+value = 80.0
+show_percentage = false
+
+[node name="Timer" type="Timer" parent="Control/NinePatchRect2/HealthBar" unique_id=1511578009]
+wait_time = 0.4
+one_shot = true
+
+[node name="Label" type="Label" parent="Control/NinePatchRect2/HealthBar" unique_id=1516125536]
+z_index = 2
+layout_mode = 0
+offset_top = -1.0
+offset_right = 94.0
+offset_bottom = 13.0
+text = "100"
+label_settings = SubResource("LabelSettings_lquwl")
+horizontal_alignment = 1
+
+[connection signal="timeout" from="Control/NinePatchRect2/HealthBar/Timer" to="Control/NinePatchRect2/HealthBar" method="_on_timer_timeout"]
