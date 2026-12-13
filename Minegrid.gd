@@ -1,11 +1,14 @@
 extends TileMapLayer
 
 signal healthChanged
+signal mineExploded
 
 @export var maxHealth:int = 60
 @export var columns:int
 @export var rows:int
 @export var numberOfMines:int
+
+const EXPLOSION = preload("res://explosion.tscn")
 
 var background_width = (21 * rows) + 20
 var background_height = (21 * columns) + 63
@@ -19,6 +22,10 @@ var numberOfAdjacentMines = 0
 @onready var nine_patch_rect: NinePatchRect = $"../../NinePatchRect"
 @onready var nine_patch_rect_2: NinePatchRect = $"../../NinePatchRect2"
 @onready var health = maxHealth
+
+const ATLAS_BOMB = {
+	
+}
 
 
 const ATLAS_POSITIONS = {
@@ -96,6 +103,7 @@ func _input(event: InputEvent) -> void:
 			revealCell(cellCoords, "MINE")
 			health-=20
 			healthChanged.emit()
+			mineExplosion(cellCoords)
 		else:
 			revealCell(cellCoords, "CLEAR")
 
@@ -183,3 +191,11 @@ func getSurroundingCells3x3(cellCoords):
 			if target.x >= 0 and target.x < columns and target.y >= 0 and target.y < rows:
 				coords_list.append(target)
 	return coords_list
+
+
+func mineExplosion(cellCoords):
+	var boom = EXPLOSION.instantiate()
+	boom.scale = Vector2(0.1,0.1)
+	boom.global_position = to_global(map_to_local(cellCoords))
+	get_tree().current_scene.add_child(boom)
+	mineExploded.emit()

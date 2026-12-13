@@ -1,5 +1,9 @@
 extends Camera2D
 
+@export var decay_rate: float = 5.0 
+@export var max_offset: Vector2 = Vector2(12.0, 12.0)
+var trauma: float = 0
+
 var edgeMargin = 5
 var cameraSpeed = 200
 var boardSize = Vector2i(475,475)
@@ -34,5 +38,22 @@ func _process(delta: float) -> void:
 	elif mousePos.y>=viewportSize.y-edgeMargin:
 		moveVector.y=cameraSpeed*delta
 	position+=moveVector
-	#position.x=clamp(position.x,viewportSize.x/zoom_x,boardSize.x-viewportSize.x/zoom_x)
-	#position.y=clamp(position.y,viewportSize.y/zoom_y,boardSize.y-viewportSize.y/zoom_y)
+	
+	
+	#screenshake
+	if trauma > 0.0:
+		trauma = max(trauma - decay_rate * delta, 0.0)
+		var shake_amount = trauma * trauma
+		offset = Vector2(
+			randf_range(-1.0, 1.0) * max_offset.x * shake_amount,
+			randf_range(-1.0, 1.0) * max_offset.y * shake_amount
+		)
+	else:
+		offset = Vector2.ZERO
+
+func shake(amount: float) -> void:
+	trauma = trauma + amount
+
+
+func _on_minegrid_mine_exploded() -> void:
+	shake(5)

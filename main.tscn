@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vnwdpe7x8dkf"]
 
 [ext_resource type="Texture2D" uid="uid://dn3hqp0fbs8io" path="res://Minesweeper_Atlas.png" id="1_7mycd"]
-[ext_resource type="Script" uid="uid://pre61srjrmtk" path="res://zoom.gd" id="1_272bh"]
+[ext_resource type="Script" uid="uid://pre61srjrmtk" path="res://cameraHandler.gd" id="1_272bh"]
 [ext_resource type="Script" uid="uid://c2rvolw1hha31" path="res://Minegrid.gd" id="2_7mycd"]
 [ext_resource type="Texture2D" uid="uid://bqo7vr3f6f3i6" path="res://Assets/3dthingy.png" id="2_lquwl"]
 [ext_resource type="Script" uid="uid://d0n4bh6ed6ltm" path="res://HealthBar.gd" id="5_lquwl"]
@@ -242,4 +242,5 @@ text = "100"
 label_settings = SubResource("LabelSettings_lquwl")
 horizontal_alignment = 1
 
+[connection signal="mineExploded" from="Control/board/Minegrid" to="Camera2D" method="_on_minegrid_mine_exploded"]
 [connection signal="timeout" from="Control/NinePatchRect2/HealthBar/Timer" to="Control/NinePatchRect2/HealthBar" method="_on_timer_timeout"]
