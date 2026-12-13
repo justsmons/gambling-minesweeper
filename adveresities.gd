@@ -3,6 +3,8 @@ var active_adversities: Dictionary = {}
 var adversities:Array = [
 	"Think fast!"
 ]
+signal adversity_added(name)
+signal adversity_removed(name)
 func add_adversity(name: String, duration: float = -1.0) -> void:
 	if active_adversities.has(name):
 		print(name, " is already active!")
@@ -14,12 +16,12 @@ func add_adversity(name: String, duration: float = -1.0) -> void:
 		"clears_left": duration,
 		"permanent": duration <= 0
 	}
-
+	adversity_removed.emit(name)
 	print("Adversity activated: ", name)
 func remove_adversity(name: String) -> void:
 	if not active_adversities.has(name):
 		return
-
+	adversity_removed.emit(name)
 	active_adversities.erase(name)
 	print("Adversity removed: ", name)
 func has_adversity(name: String) -> bool:
