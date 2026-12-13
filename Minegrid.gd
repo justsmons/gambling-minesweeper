@@ -1,6 +1,8 @@
 extends TileMapLayer
 
+signal healthChanged
 
+@export var maxHealth:int = 60
 @export var columns:int
 @export var rows:int
 @export var numberOfMines:int
@@ -16,6 +18,7 @@ var numberOfAdjacentMines = 0
 @onready var panel: Panel = $"../../Panel"
 @onready var nine_patch_rect: NinePatchRect = $"../../NinePatchRect"
 @onready var nine_patch_rect_2: NinePatchRect = $"../../NinePatchRect2"
+@onready var health = maxHealth
 
 
 const ATLAS_POSITIONS = {
@@ -91,6 +94,8 @@ func _input(event: InputEvent) -> void:
 		var is_mine = tile_data != null and tile_data.get_custom_data("has_regular_mine")
 		if is_mine:
 			revealCell(cellCoords, "MINE")
+			health-=20
+			healthChanged.emit()
 		else:
 			revealCell(cellCoords, "CLEAR")
 
