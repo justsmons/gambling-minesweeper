@@ -151,6 +151,9 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(43, 85)
 tile_set = SubResource("TileSet_n7nr2")
 script = ExtResource("2_7mycd")
+columns = 16
+rows = 16
+numberOfMines = 50
 
 [node name="Panel" type="Panel" parent="Control" unique_id=1936517896]
 layout_mode = 1

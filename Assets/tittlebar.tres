@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://dxs756fba6ajp"]
+
+[ext_resource type="FontFile" uid="uid://d3mygwhnxd3t5" path="res://Assets/W95F.otf" id="1_7phdj"]
+
+[resource]
+font = ExtResource("1_7phdj")
+font_size = 11

@@ -2,10 +2,10 @@ extends TileMapLayer
 
 signal healthChanged
 
-@export var columns = 16
-@export var rows = 16
-@export var numberOfMines = 20
-@export var maxHealth = 60
+@export var maxHealth:int = 60
+@export var columns:int
+@export var rows:int
+@export var numberOfMines:int
 
 var background_width = (21 * rows) + 20
 var background_height = (21 * columns) + 63
