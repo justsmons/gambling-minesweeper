@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="HELLSWEEPER"
-run/main_scene="uid://vnwdpe7x8dkf"
+run/main_scene="uid://dobnm4dd0gn3p"
 config/features=PackedStringArray("4.7", "Forward Plus")
 
 [display]

@@ -5,13 +5,36 @@
 [ext_resource type="StyleBox" uid="uid://dfwrbvwsyfft" path="res://minesweeperthihng.tres" id="2_sbwks"]
 [ext_resource type="Texture2D" uid="uid://2vjw6hdcm6v8" path="res://Assets/reverse3dthingy.png" id="3_sbwks"]
 [ext_resource type="Script" uid="uid://b8tcrsau4wmff" path="res://buttonHandler.gd" id="4_sbwks"]
+[ext_resource type="FontFile" uid="uid://d3mygwhnxd3t5" path="res://Assets/W95F.otf" id="5_cvqng"]
 [ext_resource type="Texture2D" uid="uid://cpa25teps31kq" path="res://Assets/line.png" id="6_03uph"]
 [ext_resource type="Texture2D" uid="uid://dx2egpgxgofvf" path="res://Assets/titlebar.png" id="7_cvqng"]
 [ext_resource type="LabelSettings" uid="uid://dxs756fba6ajp" path="res://Assets/tittlebar.tres" id="8_cryjh"]
 [ext_resource type="LabelSettings" uid="uid://ce0t2ydm637yc" path="res://Assets/Tittle.tres" id="9_vwh42"]
+[ext_resource type="AudioStream" uid="uid://c45tj6hmyfvqr" path="res://1-01. Title Screen (Music For a Small Project I’m Working On.).mp3" id="11_cryjh"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n38md"]
 bg_color = Color(0.59607846, 0.59607846, 0.59607846, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5h1pf"]
+font = ExtResource("5_cvqng")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wvgvw"]
+font = ExtResource("5_cvqng")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ip3a0"]
+font = ExtResource("5_cvqng")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r4nwe"]
 bg_color = Color(1, 1, 1, 1)
@@ -60,8 +83,18 @@ theme_override_styles/hover = ExtResource("1_q3kb3")
 theme_override_styles/hover_mirrored = ExtResource("1_q3kb3")
 theme_override_styles/hover_pressed = ExtResource("2_sbwks")
 theme_override_styles/hover_pressed_mirrored = ExtResource("1_q3kb3")
-text = "Play"
 script = ExtResource("4_sbwks")
+
+[node name="Label" type="Label" parent="Play" unique_id=1669312748]
+layout_mode = 0
+offset_left = -2.5
+offset_top = -3.0
+offset_right = 152.5
+offset_bottom = 34.0
+text = "Play"
+label_settings = SubResource("LabelSettings_5h1pf")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PlayClicked" type="NinePatchRect" parent="." unique_id=2112699685]
 layout_mode = 0
@@ -105,7 +138,17 @@ theme_override_styles/hover = ExtResource("1_q3kb3")
 theme_override_styles/hover_mirrored = ExtResource("1_q3kb3")
 theme_override_styles/hover_pressed = ExtResource("2_sbwks")
 theme_override_styles/hover_pressed_mirrored = ExtResource("1_q3kb3")
+
+[node name="Label" type="Label" parent="Options" unique_id=991181757]
+layout_mode = 0
+offset_left = -2.5
+offset_top = -3.0
+offset_right = 152.5
+offset_bottom = 34.0
 text = "Options"
+label_settings = SubResource("LabelSettings_wvgvw")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="OptionsClicked" type="NinePatchRect" parent="." unique_id=1339635422]
 layout_mode = 0
@@ -149,7 +192,17 @@ theme_override_styles/hover = ExtResource("1_q3kb3")
 theme_override_styles/hover_mirrored = ExtResource("1_q3kb3")
 theme_override_styles/hover_pressed = ExtResource("2_sbwks")
 theme_override_styles/hover_pressed_mirrored = ExtResource("1_q3kb3")
+
+[node name="Label" type="Label" parent="Credits" unique_id=357614072]
+layout_mode = 0
+offset_left = -2.5
+offset_top = -3.0
+offset_right = 152.5
+offset_bottom = 34.0
 text = "Credits"
+label_settings = SubResource("LabelSettings_ip3a0")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="CreditsClicked" type="NinePatchRect" parent="." unique_id=1252171644]
 layout_mode = 0
@@ -218,7 +271,7 @@ offset_left = 94.0
 offset_top = 50.0
 offset_right = 188.0
 offset_bottom = 62.0
-text = "Tittle.txt"
+text = "Title.txt"
 label_settings = ExtResource("8_cryjh")
 
 [node name="Label2" type="Label" parent="Node" unique_id=1370329792]
@@ -228,6 +281,11 @@ offset_right = 354.0
 offset_bottom = 101.0
 text = "Hellsweeper"
 label_settings = ExtResource("9_vwh42")
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="." unique_id=795745333]
+stream = ExtResource("11_cryjh")
+volume_db = -18.0
+autoplay = true
 
 [connection signal="button_down" from="Play" to="Play" method="_on_button_down"]
 [connection signal="button_up" from="Play" to="Play" method="_on_button_up"]

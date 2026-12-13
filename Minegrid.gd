@@ -3,6 +3,7 @@ extends TileMapLayer
 signal healthChanged
 signal addTime()
 signal mineExploded
+signal boardGenerated
 signal gameOver
 
 @export var maxHealth:int = 60
@@ -11,9 +12,13 @@ signal gameOver
 @export var numberOfMines:int
 @export var mineCounter: Label
 @export var timeRemaining: Label
+@export var ExplosionSFX: AudioStreamPlayer2D
+@export var BigExplosionSFX: AudioStreamPlayer2D
 
 const EXPLOSION = preload("res://explosion.tscn")
 const GAMEOVEREXPLOSION = preload("res://gameOverExplosion.tscn")
+const HOLE = preload("res://hole.tscn")
+const STATS = preload("res://RunStats.tscn")
 
 var background_width = (21 * rows) + 20
 var background_height = (21 * columns) + 63
@@ -22,7 +27,6 @@ var randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, colu
 var surroundingCells = []
 var currentMineCount = 0
 var numberOfAdjacentMines = 0
-var boardGenerated:bool = false
 
 @onready var panel: Panel = $"../../Panel"
 @onready var nine_patch_rect: NinePatchRect = $"../../NinePatchRect"
@@ -101,6 +105,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_released("reveal"): # LMB
 		if currentMineCount == 0 && numberOfMines<=rows*columns:
 			placeMines(cellCoords)
+			boardGenerated.emit()
 		elif numberOfMines>rows*columns:
 			print("Too many mines!!!!!!!!")
 		var cellAtlasCoords = get_cell_atlas_coords(cellCoords)
@@ -188,8 +193,8 @@ func placeMines(avoidCell):
 			randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, columns-1))
 		else:
 			randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, columns-1))
-	boardGenerated=true
-
+			
+			
 # indexes surrounding mines
 func getSurroundingCells3x3(cellCoords):
 	var coords_list = []
@@ -224,13 +229,14 @@ func checkBoardClear():
 
 	if matching_cells.is_empty():
 		print("Board Clear!")
-		addTime.emit(20.0)
+		addTime.emit(40.0)
 		resetBoard()
 		SetUp()
 		currentMineCount=0
 
 
 func hitMine(cellCoords):
+	ExplosionSFX.play()
 	health-=20
 	healthChanged.emit()
 	mineExplosion(cellCoords,0.1)
@@ -238,5 +244,10 @@ func hitMine(cellCoords):
 	mineCounter.text=str(currentMineCount)
 	
 	if health == 0:
+		BigExplosionSFX.play()
 		gameOverExplosion(cellCoords,15)
 		gameOver.emit()
+		var hole = HOLE.instantiate()
+		hole.scale = Vector2(0.22,0.22)
+		hole.global_position = Vector2(191.0,245.0)
+		get_tree().current_scene.add_child(hole)

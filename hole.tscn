@@ -1,7 +1,133 @@
 [gd_scene format=3 uid="uid://6awop2kj67wn"]
 
 [ext_resource type="Texture2D" uid="uid://d2em7pjpmakfy" path="res://Assets/hole.png" id="1_ln22a"]
+[ext_resource type="Texture2D" uid="uid://cpa25teps31kq" path="res://Assets/line.png" id="2_cr06n"]
+[ext_resource type="StyleBox" uid="uid://cspjb7l8iinl6" path="res://new_style_box_flat.tres" id="3_k06nb"]
+[ext_resource type="Texture2D" uid="uid://dx2egpgxgofvf" path="res://Assets/titlebar.png" id="3_q7xbi"]
+[ext_resource type="LabelSettings" uid="uid://dxs756fba6ajp" path="res://Assets/tittlebar.tres" id="4_1eslj"]
+[ext_resource type="StyleBox" uid="uid://dfwrbvwsyfft" path="res://minesweeperthihng.tres" id="4_k2dvn"]
+[ext_resource type="Script" uid="uid://dgxookvkxkhdo" path="res://stats.gd" id="5_fvs10"]
+[ext_resource type="FontFile" uid="uid://d3mygwhnxd3t5" path="res://Assets/W95F.otf" id="6_ttruk"]
+[ext_resource type="Texture2D" uid="uid://bqo7vr3f6f3i6" path="res://Assets/3dthingy.png" id="7_or2v1"]
+[ext_resource type="Texture2D" uid="uid://2vjw6hdcm6v8" path="res://Assets/reverse3dthingy.png" id="8_ye1q6"]
 
-[node name="Sprite2D" type="Sprite2D" unique_id=524201705]
-scale = Vector2(0.22, 0.22)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ba458"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_2ivph"]
+font = ExtResource("6_ttruk")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+outline_size = 1
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Sprite2D" type="Sprite2D" unique_id=970106292]
 texture = ExtResource("1_ln22a")
+
+[node name="Node" type="Node" parent="." unique_id=337458366]
+
+[node name="Panel3" type="Panel" parent="Node" unique_id=1205950394]
+modulate = Color(0.75686276, 0.75686276, 0.75686276, 1)
+z_index = 1
+offset_left = 87.0
+offset_top = 47.0
+offset_right = 332.0
+offset_bottom = 114.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ba458")
+
+[node name="Panel2" type="Panel" parent="Node" unique_id=660051884]
+modulate = Color(0, 0, 0.65882355, 1)
+z_index = 1
+offset_left = 90.0
+offset_top = 50.0
+offset_right = 329.0
+offset_bottom = 62.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ba458")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Node" unique_id=758846775]
+z_index = 1
+offset_left = 87.0
+offset_top = 47.0
+offset_right = 332.0
+offset_bottom = 114.0
+texture = ExtResource("2_cr06n")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Play" type="Button" parent="Node/NinePatchRect" unique_id=1968004518]
+z_index = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -74.5
+offset_top = 25.0
+offset_right = 74.5
+offset_bottom = 56.0
+grow_horizontal = 2
+theme_override_styles/normal = ExtResource("3_k06nb")
+theme_override_styles/normal_mirrored = ExtResource("3_k06nb")
+theme_override_styles/pressed = ExtResource("3_k06nb")
+theme_override_styles/pressed_mirrored = ExtResource("3_k06nb")
+theme_override_styles/hover = ExtResource("3_k06nb")
+theme_override_styles/hover_mirrored = ExtResource("3_k06nb")
+theme_override_styles/hover_pressed = ExtResource("4_k2dvn")
+theme_override_styles/hover_pressed_mirrored = ExtResource("3_k06nb")
+script = ExtResource("5_fvs10")
+
+[node name="Label" type="Label" parent="Node/NinePatchRect/Play" unique_id=310476801]
+z_index = 1
+layout_mode = 0
+offset_top = -2.0
+offset_right = 155.0
+offset_bottom = 35.0
+text = "Run Stats"
+label_settings = SubResource("LabelSettings_2ivph")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatsClicked" type="NinePatchRect" parent="Node/NinePatchRect" unique_id=1461211789]
+z_index = 2
+layout_mode = 0
+offset_left = 45.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 57.0
+texture = ExtResource("7_or2v1")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="StatsNotClicked" type="NinePatchRect" parent="Node/NinePatchRect" unique_id=1013780637]
+z_index = 2
+layout_mode = 0
+offset_left = 45.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 57.0
+texture = ExtResource("8_ye1q6")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Titlebar" type="Sprite2D" parent="Node" unique_id=168585913]
+z_index = 1
+position = Vector2(309, 56.000004)
+scale = Vector2(0.035937525, 0.035937525)
+texture = ExtResource("3_q7xbi")
+
+[node name="Label" type="Label" parent="Node" unique_id=273434057]
+z_index = 1
+offset_left = 94.0
+offset_top = 50.0
+offset_right = 188.0
+offset_bottom = 62.0
+text = "game_over.txt"
+label_settings = ExtResource("4_1eslj")
+
+[connection signal="button_down" from="Node/NinePatchRect/Play" to="Node/NinePatchRect/Play" method="_on_button_down"]
+[connection signal="button_up" from="Node/NinePatchRect/Play" to="Node/NinePatchRect/Play" method="_on_button_up"]

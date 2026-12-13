@@ -1,0 +1,308 @@
+[gd_scene format=3 uid="uid://cdhtxy8k41xq3"]
+
+[ext_resource type="Texture2D" uid="uid://bqo7vr3f6f3i6" path="res://Assets/3dthingy.png" id="1_3hxh7"]
+[ext_resource type="Texture2D" uid="uid://cpa25teps31kq" path="res://Assets/line.png" id="2_aa0u3"]
+[ext_resource type="Texture2D" uid="uid://dx2egpgxgofvf" path="res://Assets/titlebar.png" id="3_q6k37"]
+[ext_resource type="LabelSettings" uid="uid://dxs756fba6ajp" path="res://Assets/tittlebar.tres" id="4_m4ijd"]
+[ext_resource type="LabelSettings" uid="uid://ce0t2ydm637yc" path="res://Assets/Tittle.tres" id="5_ub2mv"]
+[ext_resource type="FontFile" uid="uid://d3mygwhnxd3t5" path="res://Assets/W95F.otf" id="6_6cplh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n38md"]
+bg_color = Color(0.59607846, 0.59607846, 0.59607846, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r4nwe"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5h1pf"]
+font = ExtResource("6_6cplh")
+font_color = Color(0, 0, 0, 1)
+
+[node name="Control" type="Control" unique_id=521894640]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1094619873]
+z_index = -2
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 400.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n38md")
+
+[node name="Outside" type="NinePatchRect" parent="." unique_id=340564345]
+z_index = -2
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 400.0
+texture = ExtResource("1_3hxh7")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Node" type="Node" parent="." unique_id=1140800515]
+
+[node name="Panel3" type="Panel" parent="Node" unique_id=1893068099]
+modulate = Color(0.75686276, 0.75686276, 0.75686276, 1)
+z_index = -1
+offset_left = 87.0
+offset_top = 47.0
+offset_right = 332.0
+offset_bottom = 104.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r4nwe")
+
+[node name="Panel2" type="Panel" parent="Node" unique_id=1583567883]
+modulate = Color(0, 0, 0.65882355, 1)
+z_index = -1
+offset_left = 90.0
+offset_top = 50.0
+offset_right = 329.0
+offset_bottom = 62.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r4nwe")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Node" unique_id=735971308]
+z_index = -1
+offset_left = 87.0
+offset_top = 47.0
+offset_right = 332.0
+offset_bottom = 104.0
+texture = ExtResource("2_aa0u3")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Titlebar" type="Sprite2D" parent="Node" unique_id=1043127250]
+z_index = -1
+position = Vector2(309, 56.000004)
+scale = Vector2(0.035937525, 0.035937525)
+texture = ExtResource("3_q6k37")
+
+[node name="Label" type="Label" parent="Node" unique_id=1969290945]
+offset_left = 94.0
+offset_top = 50.0
+offset_right = 188.0
+offset_bottom = 62.0
+text = "run_stats_title.txt"
+label_settings = ExtResource("4_m4ijd")
+
+[node name="Label2" type="Label" parent="Node" unique_id=1370329792]
+offset_left = 90.0
+offset_top = 63.0
+offset_right = 329.0
+offset_bottom = 101.0
+text = "Run Stats"
+label_settings = ExtResource("5_ub2mv")
+
+[node name="Node2" type="Node" parent="." unique_id=1042126009]
+
+[node name="Panel3" type="Panel" parent="Node2" unique_id=569751542]
+modulate = Color(0.75686276, 0.75686276, 0.75686276, 1)
+z_index = -1
+offset_left = 87.0
+offset_top = 120.0
+offset_right = 332.0001
+offset_bottom = 285.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r4nwe")
+
+[node name="Label3" type="Label" parent="Node2/Panel3" unique_id=1051470106]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 20.0
+offset_right = 187.0
+offset_bottom = 36.0
+text = "Cause_of_death:"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label3" type="Label" parent="Node2/Panel3/Label3" unique_id=1078981884]
+layout_mode = 0
+offset_left = 160.0
+offset_right = 247.0
+offset_bottom = 16.0
+text = "Mine/Time"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label4" type="Label" parent="Node2/Panel3" unique_id=1873231038]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 40.0
+offset_right = 187.0
+offset_bottom = 56.0
+text = "Mines_clicked:"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label3" type="Label" parent="Node2/Panel3/Label4" unique_id=14311563]
+layout_mode = 0
+offset_left = 160.0
+offset_right = 337.0
+offset_bottom = 16.0
+text = "0"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label5" type="Label" parent="Node2/Panel3" unique_id=197014739]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 60.0
+offset_right = 187.0
+offset_bottom = 76.0
+text = "Min_health"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label3" type="Label" parent="Node2/Panel3/Label5" unique_id=143617619]
+layout_mode = 0
+offset_left = 160.0
+offset_right = 337.0
+offset_bottom = 16.0
+text = "0"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label6" type="Label" parent="Node2/Panel3" unique_id=636964837]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 80.0
+offset_right = 187.0
+offset_bottom = 96.0
+text = "Min_time"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label3" type="Label" parent="Node2/Panel3/Label6" unique_id=373131583]
+layout_mode = 0
+offset_left = 160.0
+offset_right = 337.0
+offset_bottom = 16.0
+text = "0"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label7" type="Label" parent="Node2/Panel3" unique_id=1766811363]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 100.0
+offset_right = 187.0
+offset_bottom = 116.0
+text = "Max_Mines"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label3" type="Label" parent="Node2/Panel3/Label7" unique_id=762397057]
+layout_mode = 0
+offset_left = 160.0
+offset_right = 337.0
+offset_bottom = 16.0
+text = "0"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label8" type="Label" parent="Node2/Panel3" unique_id=1943183305]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 120.0
+offset_right = 187.0
+offset_bottom = 136.0
+text = "Max_time:"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label3" type="Label" parent="Node2/Panel3/Label8" unique_id=1524739436]
+layout_mode = 0
+offset_left = 160.0
+offset_right = 337.0
+offset_bottom = 16.0
+text = "0"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label9" type="Label" parent="Node2/Panel3" unique_id=784499934]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 140.0
+offset_right = 187.0
+offset_bottom = 156.0
+text = "Total_time"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label3" type="Label" parent="Node2/Panel3/Label9" unique_id=1416660615]
+layout_mode = 0
+offset_left = 160.0
+offset_right = 337.0
+offset_bottom = 16.0
+text = "0"
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label10" type="Label" parent="Node2/Panel3" unique_id=721584166]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 160.0
+offset_right = 187.0
+offset_bottom = 176.0
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label3" type="Label" parent="Node2/Panel3/Label10" unique_id=1119364051]
+layout_mode = 0
+offset_left = 160.0
+offset_right = 337.0
+offset_bottom = 16.0
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label11" type="Label" parent="Node2/Panel3" unique_id=1408441232]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 180.0
+offset_right = 187.0
+offset_bottom = 196.0
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label3" type="Label" parent="Node2/Panel3/Label11" unique_id=2131501484]
+layout_mode = 0
+offset_left = 160.0
+offset_right = 337.0
+offset_bottom = 16.0
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label12" type="Label" parent="Node2/Panel3" unique_id=595708556]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 200.0
+offset_right = 187.0
+offset_bottom = 216.0
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Label3" type="Label" parent="Node2/Panel3/Label12" unique_id=615719003]
+layout_mode = 0
+offset_left = 160.0
+offset_right = 337.0
+offset_bottom = 16.0
+label_settings = SubResource("LabelSettings_5h1pf")
+
+[node name="Panel2" type="Panel" parent="Node2" unique_id=906736202]
+modulate = Color(0, 0, 0.65882355, 1)
+z_index = -1
+offset_left = 90.0
+offset_top = 123.0
+offset_right = 329.0
+offset_bottom = 135.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_r4nwe")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Node2" unique_id=1110844649]
+z_index = -1
+offset_left = 87.0
+offset_top = 120.0
+offset_right = 332.0
+offset_bottom = 285.0
+texture = ExtResource("2_aa0u3")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Titlebar" type="Sprite2D" parent="Node2" unique_id=1715766626]
+z_index = -1
+position = Vector2(309, 129)
+scale = Vector2(0.035937525, 0.035937525)
+texture = ExtResource("3_q6k37")
+
+[node name="Label" type="Label" parent="Node2" unique_id=728467751]
+offset_left = 94.0
+offset_top = 123.0
+offset_right = 188.0
+offset_bottom = 135.0
+text = "stats.txt"
+label_settings = ExtResource("4_m4ijd")

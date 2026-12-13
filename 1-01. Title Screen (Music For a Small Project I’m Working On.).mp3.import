@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://c45tj6hmyfvqr"
+path="res://.godot/imported/1-01. Title Screen (Music For a Small Project I’m Working On.).mp3-fcc69853daf1be5bb871e20d6a389af2.mp3str"
+
+[deps]
+
+source_file="res://1-01. Title Screen (Music For a Small Project I’m Working On.).mp3"
+dest_files=["res://.godot/imported/1-01. Title Screen (Music For a Small Project I’m Working On.).mp3-fcc69853daf1be5bb871e20d6a389af2.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4
