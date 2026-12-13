@@ -1,9 +1,9 @@
 extends TileMapLayer
 
 
-@export var columns = 16
-@export var rows = 16
-@export var numberOfMines = 20
+@export var columns:int
+@export var rows:int
+@export var numberOfMines:int
 
 var background_width = (21 * rows) + 20
 var background_height = (21 * columns) + 63
@@ -16,11 +16,11 @@ var numberOfAdjacentMines = 0
 @onready var nine_patch_rect: NinePatchRect = $"../../NinePatchRect"
 @onready var nine_patch_rect_2: NinePatchRect = $"../../NinePatchRect2"
 func update_background():
-	var background_width = (21 * rows) + 20+6
-	var background_height = (21 * (columns+1)) + 60+3+10
-	var board_width1 = 21*rows + 3+1
-	var board_height1 = 21*columns + 3+1
-	var board_width2 = 21*rows + 3
+	var background_width = (16 * rows) + 20+6
+	var background_height = (16 * (columns+1)) + 60+3+10
+	var board_width1 = 16*rows + 3+1
+	var board_height1 = 16*columns + 3+1
+	var board_width2 = 16*rows + 3
 	var board_height2 = 56.0
 	panel.size = Vector2(
 		background_width,

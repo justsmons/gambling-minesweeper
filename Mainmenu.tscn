@@ -1,0 +1,177 @@
+[gd_scene format=3 uid="uid://dobnm4dd0gn3p"]
+
+[ext_resource type="StyleBox" uid="uid://cspjb7l8iinl6" path="res://new_style_box_flat.tres" id="1_q3kb3"]
+[ext_resource type="Texture2D" uid="uid://bqo7vr3f6f3i6" path="res://Assets/3dthingy.png" id="2_prwaj"]
+[ext_resource type="StyleBox" uid="uid://dfwrbvwsyfft" path="res://minesweeperthihng.tres" id="2_sbwks"]
+[ext_resource type="Texture2D" uid="uid://2vjw6hdcm6v8" path="res://Assets/reverse3dthingy.png" id="3_sbwks"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n38md"]
+bg_color = Color(0.59607846, 0.59607846, 0.59607846, 1)
+
+[node name="Control" type="Control" unique_id=521894640]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1094619873]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 400.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_n38md")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1217327906]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.25
+offset_top = 60.0
+offset_right = 49.25
+offset_bottom = 83.0
+grow_horizontal = 2
+text = "Hellsweeper"
+
+[node name="Play" type="Button" parent="." unique_id=1751488678]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -74.5
+offset_top = 128.0
+offset_right = 74.5
+offset_bottom = 159.0
+grow_horizontal = 2
+theme_override_styles/normal = ExtResource("1_q3kb3")
+theme_override_styles/normal_mirrored = ExtResource("1_q3kb3")
+theme_override_styles/pressed = ExtResource("1_q3kb3")
+theme_override_styles/pressed_mirrored = ExtResource("1_q3kb3")
+theme_override_styles/hover = ExtResource("1_q3kb3")
+theme_override_styles/hover_mirrored = ExtResource("1_q3kb3")
+theme_override_styles/hover_pressed = ExtResource("2_sbwks")
+theme_override_styles/hover_pressed_mirrored = ExtResource("1_q3kb3")
+text = "Play"
+
+[node name="PlayClicked" type="NinePatchRect" parent="." unique_id=2112699685]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 125.0
+offset_right = 278.0
+offset_bottom = 162.0
+texture = ExtResource("2_prwaj")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="PlayNotClicked" type="NinePatchRect" parent="." unique_id=750934397]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 125.0
+offset_right = 278.0
+offset_bottom = 162.0
+texture = ExtResource("3_sbwks")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Options" type="Button" parent="." unique_id=1594195089]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -74.5
+offset_top = 185.0
+offset_right = 74.5
+offset_bottom = 216.0
+grow_horizontal = 2
+theme_override_styles/normal = ExtResource("1_q3kb3")
+theme_override_styles/normal_mirrored = ExtResource("1_q3kb3")
+theme_override_styles/pressed = ExtResource("1_q3kb3")
+theme_override_styles/pressed_mirrored = ExtResource("1_q3kb3")
+theme_override_styles/hover = ExtResource("1_q3kb3")
+theme_override_styles/hover_mirrored = ExtResource("1_q3kb3")
+theme_override_styles/hover_pressed = ExtResource("2_sbwks")
+theme_override_styles/hover_pressed_mirrored = ExtResource("1_q3kb3")
+text = "Options"
+
+[node name="PlayClicked2" type="NinePatchRect" parent="." unique_id=1339635422]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 182.0
+offset_right = 278.0
+offset_bottom = 219.0
+texture = ExtResource("2_prwaj")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="PlayClicked4" type="NinePatchRect" parent="." unique_id=340564345]
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 400.0
+texture = ExtResource("2_prwaj")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="PlayNotClicked2" type="NinePatchRect" parent="." unique_id=1064748716]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 182.0
+offset_right = 278.0
+offset_bottom = 219.0
+texture = ExtResource("3_sbwks")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Credits" type="Button" parent="." unique_id=695449101]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -74.5
+offset_top = 242.0
+offset_right = 74.5
+offset_bottom = 273.0
+grow_horizontal = 2
+theme_override_styles/normal = ExtResource("1_q3kb3")
+theme_override_styles/normal_mirrored = ExtResource("1_q3kb3")
+theme_override_styles/pressed = ExtResource("1_q3kb3")
+theme_override_styles/pressed_mirrored = ExtResource("1_q3kb3")
+theme_override_styles/hover = ExtResource("1_q3kb3")
+theme_override_styles/hover_mirrored = ExtResource("1_q3kb3")
+theme_override_styles/hover_pressed = ExtResource("2_sbwks")
+theme_override_styles/hover_pressed_mirrored = ExtResource("1_q3kb3")
+text = "Credits"
+
+[node name="PlayClicked3" type="NinePatchRect" parent="." unique_id=1252171644]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 239.0
+offset_right = 278.0
+offset_bottom = 276.0
+texture = ExtResource("2_prwaj")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="PlayNotClicked3" type="NinePatchRect" parent="." unique_id=1154046400]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 239.0
+offset_right = 278.0
+offset_bottom = 276.0
+texture = ExtResource("3_sbwks")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
