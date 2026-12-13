@@ -41,6 +41,38 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("9_q85pl")
+}],
+"loop": 1,
+"name": &"gameOverExplosion",
+"speed": 0.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6cxdk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4lvei")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_7rlbx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8qgnu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_x43sf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_paiiv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_8kihm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_exbut")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_q85pl")
 }, {
 "duration": 1.0,
 "texture": ExtResource("10_nnth5")
@@ -52,6 +84,5 @@ animations = [{
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=491298940]
 sprite_frames = SubResource("SpriteFrames_5h1pf")
-animation = &"mineExplosion"
-frame_progress = 0.68964297
+animation = &"gameOverExplosion"
 script = ExtResource("2_j4sxf")

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://6awop2kj67wn"]
+
+[ext_resource type="Texture2D" uid="uid://d2em7pjpmakfy" path="res://Assets/hole.png" id="1_ln22a"]
+
+[node name="Sprite2D" type="Sprite2D" unique_id=524201705]
+scale = Vector2(0.22, 0.22)
+texture = ExtResource("1_ln22a")

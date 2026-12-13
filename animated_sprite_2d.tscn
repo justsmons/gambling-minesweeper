@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://mddwre65ecgs"]
+
+[ext_resource type="Texture2D" uid="uid://cmb7kvtjp3rl1" path="res://Assets/explosion1.png" id="1_kvesc"]
+[ext_resource type="Texture2D" uid="uid://c1ojqmx1qulf6" path="res://Assets/explosion2.png" id="2_oh278"]
+[ext_resource type="Texture2D" uid="uid://cf5ouanihb5b3" path="res://Assets/explosion3.png" id="3_exq3w"]
+[ext_resource type="Texture2D" uid="uid://b8aypqxst3wpq" path="res://Assets/explosion4.png" id="4_facwl"]
+[ext_resource type="Texture2D" uid="uid://3t707i2c8o5v" path="res://Assets/explosion5.png" id="5_26iaa"]
+[ext_resource type="Texture2D" uid="uid://d3u0176aqr5g0" path="res://Assets/explosion6.png" id="6_b4km7"]
+[ext_resource type="Texture2D" uid="uid://bopvyor6jo4q7" path="res://Assets/explosion7.png" id="7_nyqb0"]
+[ext_resource type="Texture2D" uid="uid://ndvuj2nn4dev" path="res://Assets/explosion8.png" id="8_qkkce"]
+[ext_resource type="Texture2D" uid="uid://br6neekdhxo3" path="res://Assets/explosion9.png" id="9_wgurx"]
+[ext_resource type="Texture2D" uid="uid://wiyf4hqquk45" path="res://Assets/explosion10.png" id="10_y5c8i"]
+[ext_resource type="Script" uid="uid://meeetd6vohnk" path="res://gameOverExplosionHandler.gd" id="11_rpqg8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5h1pf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_kvesc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_oh278")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_exq3w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_facwl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_26iaa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_b4km7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_nyqb0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qkkce")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wgurx")
+}],
+"loop": 1,
+"name": &"gameOverExplosion",
+"speed": 0.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_kvesc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_oh278")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_exq3w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_facwl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_26iaa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_b4km7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_nyqb0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_qkkce")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_wgurx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_y5c8i")
+}],
+"loop": 0,
+"name": &"mineExplosion",
+"speed": 16.0
+}]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" unique_id=491298940]
+sprite_frames = SubResource("SpriteFrames_5h1pf")
+animation = &"gameOverExplosion"
+script = ExtResource("11_rpqg8")

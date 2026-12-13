@@ -1,15 +1,19 @@
 extends TileMapLayer
 
 signal healthChanged
+signal addTime()
 signal mineExploded
+signal gameOver
 
 @export var maxHealth:int = 60
 @export var columns:int
 @export var rows:int
 @export var numberOfMines:int
 @export var mineCounter: Label
+@export var timeRemaining: Label
 
 const EXPLOSION = preload("res://explosion.tscn")
+const GAMEOVEREXPLOSION = preload("res://gameOverExplosion.tscn")
 
 var background_width = (21 * rows) + 20
 var background_height = (21 * columns) + 63
@@ -106,11 +110,7 @@ func _input(event: InputEvent) -> void:
 		var is_mine = tile_data != null and tile_data.get_custom_data("has_regular_mine")
 		if is_mine:
 			revealCell(cellCoords, "MINE")
-			health-=20
-			healthChanged.emit()
-			mineExplosion(cellCoords)
-			currentMineCount-=1
-			mineCounter.text=str(currentMineCount)
+			hitMine(cellCoords)
 		else:
 			revealCell(cellCoords, "CLEAR")
 			checkBoardClear()
@@ -203,9 +203,17 @@ func getSurroundingCells3x3(cellCoords):
 	return coords_list
 
 
-func mineExplosion(cellCoords):
+func mineExplosion(cellCoords,size):
 	var boom = EXPLOSION.instantiate()
-	boom.scale = Vector2(0.1,0.1)
+	boom.scale = Vector2(size,size)
+	boom.global_position = to_global(map_to_local(cellCoords))
+	get_tree().current_scene.add_child(boom)
+	mineExploded.emit()
+
+
+func gameOverExplosion(cellCoords,size):
+	var boom = GAMEOVEREXPLOSION.instantiate()
+	boom.scale = Vector2(size,size)
 	boom.global_position = to_global(map_to_local(cellCoords))
 	get_tree().current_scene.add_child(boom)
 	mineExploded.emit()
@@ -216,5 +224,19 @@ func checkBoardClear():
 
 	if matching_cells.is_empty():
 		print("Board Clear!")
+		addTime.emit(20.0)
 		resetBoard()
 		SetUp()
+		currentMineCount=0
+
+
+func hitMine(cellCoords):
+	health-=20
+	healthChanged.emit()
+	mineExplosion(cellCoords,0.1)
+	currentMineCount-=1
+	mineCounter.text=str(currentMineCount)
+	
+	if health == 0:
+		gameOverExplosion(cellCoords,15)
+		gameOver.emit()

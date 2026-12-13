@@ -57,3 +57,7 @@ func shake(amount: float) -> void:
 
 func _on_minegrid_mine_exploded() -> void:
 	shake(5)
+
+
+func _on_minegrid_game_over() -> void:
+	shake(10)

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bqo7vr3f6f3i6" path="res://Assets/3dthingy.png" id="2_lquwl"]
 [ext_resource type="Script" uid="uid://d0n4bh6ed6ltm" path="res://HealthBar.gd" id="5_lquwl"]
 [ext_resource type="FontFile" uid="uid://d3mygwhnxd3t5" path="res://Assets/W95F.otf" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://0b6c0qxxpcdy" path="res://timeHandler.gd" id="7_272bh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
 texture = ExtResource("1_7mycd")
@@ -136,6 +137,12 @@ font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_wvgvw"]
 font = ExtResource("6_7mycd")
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_5h1pf"]
+line_spacing = 0.0
+font = ExtResource("6_7mycd")
+font_size = 32
 font_color = Color(0, 0, 0, 1)
 
 [node name="MonkeyNode_6416" type="Node" unique_id=499736028]
@@ -270,5 +277,23 @@ offset_bottom = 17.0
 text = "1"
 label_settings = SubResource("LabelSettings_wvgvw")
 
+[node name="Label2" type="Label" parent="Control/NinePatchRect2" unique_id=356568599 node_paths=PackedStringArray("onesec")]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 90.0
+offset_bottom = 53.0
+text = "500"
+label_settings = SubResource("LabelSettings_5h1pf")
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("7_272bh")
+onesec = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="Control/NinePatchRect2/Label2" unique_id=1255466400]
+
+[connection signal="addTime" from="Control/board/Minegrid" to="Control/NinePatchRect2/Label2" method="_on_minegrid_add_time"]
+[connection signal="gameOver" from="Control/board/Minegrid" to="Camera2D" method="_on_minegrid_game_over"]
 [connection signal="mineExploded" from="Control/board/Minegrid" to="Camera2D" method="_on_minegrid_mine_exploded"]
 [connection signal="timeout" from="Control/NinePatchRect2/HealthBar/Timer" to="Control/NinePatchRect2/HealthBar" method="_on_timer_timeout"]
+[connection signal="timeout" from="Control/NinePatchRect2/Label2/Timer" to="Control/NinePatchRect2/Label2" method="_on_timer_timeout"]
