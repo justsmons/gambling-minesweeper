@@ -23,10 +23,6 @@ var numberOfAdjacentMines = 0
 @onready var nine_patch_rect_2: NinePatchRect = $"../../NinePatchRect2"
 @onready var health = maxHealth
 
-const ATLAS_BOMB = {
-	
-}
-
 
 const ATLAS_POSITIONS = {
 	"CLOSED": Vector2i(0,3),
@@ -81,6 +77,12 @@ func SetUp():
 		for x in rows:
 			set_cell(Vector2i(x,y), 0, ATLAS_POSITIONS["CLOSED"], 0)
 	update_background()
+	
+func resetBoard():
+	for y in columns:
+		for x in rows:
+			erase_cell(Vector2i(x,y))
+	update_background()
 
 
 #handles user input
@@ -106,6 +108,8 @@ func _input(event: InputEvent) -> void:
 			mineExplosion(cellCoords)
 		else:
 			revealCell(cellCoords, "CLEAR")
+			checkBoardClear()
+			
 
 	elif event.is_action_released("place_flag"): # RMB
 		placeFlag(cellCoords)
@@ -170,7 +174,9 @@ func placeMines(avoidCell):
 		randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, columns-1))
 	
 	while currentMineCount < numberOfMines:
+		randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, columns-1))
 		if not cellsWithMines.has(randomCellPos):
+			print(cellsWithMines)
 			erase_cell(randomCellPos)
 			set_cell(randomCellPos, 0, ATLAS_POSITIONS["CLOSED"],1) #assigns custom data has_regular_mine
 			cellsWithMines.append(randomCellPos)
@@ -199,3 +205,12 @@ func mineExplosion(cellCoords):
 	boom.global_position = to_global(map_to_local(cellCoords))
 	get_tree().current_scene.add_child(boom)
 	mineExploded.emit()
+
+
+func checkBoardClear():
+	var matching_cells: Array[Vector2i] = get_used_cells_by_id(0, Vector2i(0,3), 0)
+
+	if matching_cells.is_empty():
+		print("Board Clear!")
+		resetBoard()
+		SetUp()
