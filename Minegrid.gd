@@ -7,6 +7,7 @@ signal mineExploded
 @export var columns:int
 @export var rows:int
 @export var numberOfMines:int
+@export var mineCounter: Label
 
 const EXPLOSION = preload("res://explosion.tscn")
 
@@ -17,6 +18,7 @@ var randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, colu
 var surroundingCells = []
 var currentMineCount = 0
 var numberOfAdjacentMines = 0
+var boardGenerated:bool = false
 
 @onready var panel: Panel = $"../../Panel"
 @onready var nine_patch_rect: NinePatchRect = $"../../NinePatchRect"
@@ -73,6 +75,7 @@ func update_background():
 
 #Fills the board with unopened tiles
 func SetUp():
+	mineCounter.text=str(numberOfMines)
 	for y in columns:
 		for x in rows:
 			set_cell(Vector2i(x,y), 0, ATLAS_POSITIONS["CLOSED"], 0)
@@ -106,12 +109,14 @@ func _input(event: InputEvent) -> void:
 			health-=20
 			healthChanged.emit()
 			mineExplosion(cellCoords)
+			currentMineCount-=1
+			mineCounter.text=str(currentMineCount)
 		else:
 			revealCell(cellCoords, "CLEAR")
 			checkBoardClear()
 			
 
-	elif event.is_action_released("place_flag"): # RMB
+	elif event.is_action_released("place_flag") && boardGenerated: # RMB
 		placeFlag(cellCoords)
 
 
@@ -123,6 +128,7 @@ func placeFlag(cellCoords: Vector2i) -> void:
 	if is_mine:
 		if atlas == ATLAS_POSITIONS["CLOSED"]:
 			set_cell(cellCoords, 0, ATLAS_POSITIONS["FLAG"], 1)
+			mineCounter.text=str(currentMineCount)
 		elif atlas == ATLAS_POSITIONS["FLAG"]:
 			set_cell(cellCoords, 0, ATLAS_POSITIONS["CLOSED"], 1)
 			
@@ -137,7 +143,6 @@ func placeFlag(cellCoords: Vector2i) -> void:
 func revealCell(cellCoords: Vector2i, cellType: String) -> void:
 	if cellType == "MINE":
 		set_cell(cellCoords, 0, ATLAS_POSITIONS["EXPLODED_MINE"], 0)
-		# lose life
 		return
 
 	if get_cell_atlas_coords(cellCoords) != ATLAS_POSITIONS["CLOSED"]:
@@ -176,7 +181,6 @@ func placeMines(avoidCell):
 	while currentMineCount < numberOfMines:
 		randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, columns-1))
 		if not cellsWithMines.has(randomCellPos):
-			print(cellsWithMines)
 			erase_cell(randomCellPos)
 			set_cell(randomCellPos, 0, ATLAS_POSITIONS["CLOSED"],1) #assigns custom data has_regular_mine
 			cellsWithMines.append(randomCellPos)
@@ -184,7 +188,7 @@ func placeMines(avoidCell):
 			randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, columns-1))
 		else:
 			randomCellPos = Vector2i(rng.randi_range(0, rows-1), rng.randi_range(0, columns-1))
-
+	boardGenerated=true
 
 # indexes surrounding mines
 func getSurroundingCells3x3(cellCoords):
