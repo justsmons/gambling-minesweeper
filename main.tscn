@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://vnwdpe7x8dkf"]
 
+[ext_resource type="Script" uid="uid://buu0o5unxsi4b" path="res://adveresities.gd" id="1_5vw27"]
 [ext_resource type="Texture2D" uid="uid://dn3hqp0fbs8io" path="res://Minesweeper_Atlas.png" id="1_7mycd"]
 [ext_resource type="Script" uid="uid://pre61srjrmtk" path="res://cameraHandler.gd" id="1_272bh"]
 [ext_resource type="Script" uid="uid://c2rvolw1hha31" path="res://Minegrid.gd" id="2_7mycd"]
@@ -129,6 +130,7 @@ outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
 [node name="MonkeyNode_6416" type="Node" unique_id=499736028]
+script = ExtResource("1_5vw27")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1299980866]
 position = Vector2(204, 215.00002)
