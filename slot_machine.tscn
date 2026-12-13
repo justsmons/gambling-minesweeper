@@ -1,13 +1,39 @@
 [gd_scene format=3 uid="uid://c20t280kbudvi"]
 
+[ext_resource type="Script" uid="uid://bqgbf86gn0mli" path="res://slot_machine.gd" id="1_knkoj"]
 [ext_resource type="Texture2D" uid="uid://c1qw4n7jwljcc" path="res://temp/Box_Orange_Rounded.png" id="1_nmlme"]
 [ext_resource type="Shader" uid="uid://v4koun68ofq2" path="res://spin_texture.gdshader" id="2_nmlme"]
+[ext_resource type="Texture2D" uid="uid://co5v6fx302d36" path="res://Assets/slot stuff.png" id="4_842tv"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xrivr"]
 texture = ExtResource("1_nmlme")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xrivr"]
 shader = ExtResource("2_nmlme")
+shader_parameter/tex = ExtResource("4_842tv")
+shader_parameter/n_rows = 5.0
+shader_parameter/y_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7abct"]
+shader = ExtResource("2_nmlme")
+shader_parameter/tex = ExtResource("4_842tv")
+shader_parameter/n_rows = 5.0
+shader_parameter/y_offset = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kpwbf"]
+shader = ExtResource("2_nmlme")
+shader_parameter/tex = ExtResource("4_842tv")
+shader_parameter/n_rows = 5.0
+shader_parameter/y_offset = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jfulg"]
+bg_color = Color(0.827451, 0.3882353, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nvm1u"]
+bg_color = Color(0.61960787, 0.28235295, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dwfc2"]
+bg_color = Color(0.6907491, 0.31792843, 6.738305e-07, 1)
 
 [node name="SlotMachine" type="Control" unique_id=1122251199]
 layout_mode = 3
@@ -17,6 +43,7 @@ anchor_bottom = 1.0
 offset_right = 132.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_knkoj")
 
 [node name="Panel" type="Panel" parent="." unique_id=473663076]
 layout_mode = 1
@@ -68,30 +95,49 @@ offset_bottom = 57.75
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Spin3" type="ColorRect" parent="." unique_id=794976632]
+[node name="Spin2" type="ColorRect" parent="." unique_id=1946934352]
+material = SubResource("ShaderMaterial_7abct")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -211.0
+offset_left = -203.0
 offset_top = -58.0
-offset_right = -113.0
+offset_right = -105.0
 offset_bottom = 57.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Spin2" type="ColorRect" parent="." unique_id=72067260]
+[node name="Spin3" type="ColorRect" parent="." unique_id=1200311515]
+material = SubResource("ShaderMaterial_kpwbf")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 116.0
+offset_left = 109.0
 offset_top = -58.0
-offset_right = 214.0
+offset_right = 207.0
 offset_bottom = 57.5
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=1589981179]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 295.0
+offset_right = 293.0
+offset_bottom = 326.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_jfulg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_nvm1u")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dwfc2")
+text = "spin!"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=195897535]
+position = Vector2(264, 209)
+zoom = Vector2(0.75, 0.75)
+
+[connection signal="pressed" from="Button" to="." method="spin"]

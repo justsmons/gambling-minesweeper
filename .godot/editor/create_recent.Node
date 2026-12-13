@@ -1,3 +1,6 @@
+TextureRect
+Camera2D
+Button
 ColorRect
 Panel
 PanelContainer
@@ -10,4 +13,3 @@ Node
 Container
 Control
 TileMap
-Camera2D

@@ -1,3 +1,4 @@
-res://addons/backstitch/public/resources/diff_editor_theme.tres
 res://slot_machine.tscn
+res://addons/backstitch/public/resources/diff_editor_theme.tres
 res://spin_texture.gdshader
+res://slot_machine.gd

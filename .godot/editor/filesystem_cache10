@@ -1,16 +1,18 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796870420
+::res://::1797109642
 layer_0.gd::GDScript::3600895372729108678::1796614133::0::1::::<>TileMapLayer<><>0<>0<><>::
 main.tscn::PackedScene::1502144553939474013::1796846838::0::1::::<><><>0<>0<><>::uid://dfwrbvwsyfft::::res://minesweeperthihng.tres<>uid://bqo7vr3f6f3i6::::res://Assets/3dthingy.png<>uid://bt3vd03rim2ds::::res://Assets/face_happy.png<>uid://2vjw6hdcm6v8::::res://Assets/reverse3dthingy.png
 minesweeperthihng.tres::StyleBoxFlat::222254638010466993::1796846838::0::1::::<><><>0<>0<><>::
 Minesweeper_Atlas.png::CompressedTexture2D::8129974013838863394::1796846898::1796846900::1::::<><><>0<>0<>dfe8285518c4e57764d9d3f52f5da63f<>res://.godot/imported/Minesweeper_Atlas.png-cb7dc460d23626ec8c1098535e2a82ab.ctex::
 README.md::MarkdownFile::-1::1796614130::0::1::::<><><>0<>0<><>::
-slot_machine.tscn::PackedScene::6720753201109711886::1796870420::0::1::::<><><>0<>0<><>::uid://c1qw4n7jwljcc::::res://temp/Box_Orange_Rounded.png<>uid://bjv4kt0aqhqbj::::res://temp/slot new .png
+slot stuff.png::CompressedTexture2D::925977299925422584::1797092430::1797092430::1::::<><><>0<>0<>8124060104f2d753b071c4b536610268<>res://.godot/imported/slot stuff.png-be649432f9d619597feb482609fd2b8b.ctex::
+slot_machine.tscn::PackedScene::6720753201109711886::1797109642::0::1::::<><><>0<>0<><>::uid://c1qw4n7jwljcc::::res://temp/Box_Orange_Rounded.png<>uid://v4koun68ofq2::::res://spin_texture.gdshader<>uid://ngsyfy721585::::res://slot stuff.png
+spin_texture.gdshader::Shader::1534465914311360879::1797109642::0::1::::<><><>0<>0<><>::
 ::res://addons/::1796614133
 ::res://addons/backstitch/::1796614133
 Backstitch.gdextension::GDExtension::5783067813185791391::1796614130::0::1::::<><><>0<>0<><>::
 plugin.cfg::ConfigFile::-1::1796614133::0::1::::<><><>0<>0<><>::
-::res://addons/backstitch/bin/::1796846869
+::res://addons/backstitch/bin/::1797075968
 ::res://addons/backstitch/bin/libbackstitch_godot.macos.framework/::1796614133
 ::res://addons/backstitch/bin/libbackstitch_godot.macos.framework/Resources/::1796614132
 ::res://addons/backstitch/public/::1796614133
@@ -50,8 +52,8 @@ StatusWarning.svg::DPITexture::2897083735122599691::1796614133::1796846897::1:::
 Tools.svg::DPITexture::3649038243258695777::1796614133::1796846897::1::::<><><>0<>0<>05217c7af0adc099491624dde6697293<>res://.godot/imported/Tools.svg-49431f89340fd449558ee67f0a671e92.dpitex::
 UndoRedo24.svg::DPITexture::8421789618902302726::1796614133::1796846897::1::::<><><>0<>0<>0ee3df2775c945e8fcae70ac0ac4af9c<>res://.godot/imported/UndoRedo24.svg-d51368a0c1c4270ddf0c48093c6b4711.dpitex::
 UndoRedo.svg::DPITexture::8138672110978967717::1796614133::1796846897::1::::<><><>0<>0<>29c2dd252c2c7ecfe84868d179ed4588<>res://.godot/imported/UndoRedo.svg-6bc1d64f059d565a6912eb1e9e7f95ae.dpitex::
-::res://addons/backstitch/public/resources/::1796868417
-diff_editor_theme.tres::Theme::528120737601850229::1796868417::0::1::::<><><>0<>0<><>::
+::res://addons/backstitch/public/resources/::1797092448
+diff_editor_theme.tres::Theme::528120737601850229::1797092448::0::1::::<><><>0<>0<><>::
 highlight_shader.gdshader::Shader::6096556630360830384::1796614133::0::1::::<><><>0<>0<><>::
 loading_circle.gdshader::Shader::500731399030833160::1796614133::0::1::::<><><>0<>0<><>::
 loading_circle.tres::ShaderMaterial::8307040667277909556::1796614133::0::1::::<><><>0<>0<><>::uid://hes8c1f5vbr1::::res://addons/backstitch/public/resources/loading_circle.gdshader
@@ -84,7 +86,7 @@ godot_super-wakatime.gd::GDScript::6277149880384411866::1796614133::0::1::::<>Ed
 plugin.cfg::ConfigFile::-1::1796614133::0::1::::<><><>0<>0<><>::
 README.md::MarkdownFile::-1::1796614133::0::1::::<><><>0<>0<><>::
 utils.gd::GDScript::5251015809120159908::1796614133::0::1::::<>RefCounted<><>0<>0<><>::
-::res://Assets/::1796870420
+::res://Assets/::1797113547
 3dthingy.png::CompressedTexture2D::3540324852319294551::1796846838::1796846898::1::::<><><>0<>0<>7dab24232098abcb82884272eac1da7c<>res://.godot/imported/3dthingy.png-0f2052ad014ca33d974e9e51dedc64b0.ctex::
 exploded.png::Texture2D::8870254133421271927::1796614130::1796846899::1::res://Minesweeper_Atlas.png::<><><>0<>0<>09bf34c04dd0b1fc4497d9d18f0e19fb<>res://.godot/imported/exploded.png-446b1eb44908a5810cd15157b43dc2f9.res::uid://dn3hqp0fbs8io::::res://Minesweeper_Atlas.png
 face_cool.png::Texture2D::6987570612247464434::1796614130::1796846899::1::res://Minesweeper_Atlas.png::<><><>0<>0<>a4fbd9f3b009f05bf25a89097a8b5ffa<>res://.godot/imported/face_cool.png-023fcdafc371db6cd368755383430db6.res::uid://dn3hqp0fbs8io::::res://Minesweeper_Atlas.png
@@ -106,12 +108,14 @@ num_8.png::Texture2D::5519290744043993903::1796614130::1796846900::1::res://Mine
 open.png::Texture2D::7970563556637180481::1796614130::1796846900::1::res://Minesweeper_Atlas.png::<><><>0<>0<>700c406374388b046269f072d674265d<>res://.godot/imported/open.png-cfddfe6ca06e6fd417b7e2fd5e6e7118.res::uid://dn3hqp0fbs8io::::res://Minesweeper_Atlas.png
 question.png::Texture2D::4717162252036946712::1796614130::1796846900::1::res://Minesweeper_Atlas.png::<><><>0<>0<>3466c3b067cbcfaa1c52b1565c333dd4<>res://.godot/imported/question.png-f24233973cb56d820b859e5a95d6dca1.res::uid://dn3hqp0fbs8io::::res://Minesweeper_Atlas.png
 reverse3dthingy.png::CompressedTexture2D::1939038090639908103::1796846838::1796846898::1::::<><><>0<>0<>847a38921400ae4d0f6f3244894b828e<>res://.godot/imported/reverse3dthingy.png-c8aa2a00a853d98f2bec95200da4dcf8.ctex::
+slot stuff.png::CompressedTexture2D::5818747226853514507::1797113546::1797113547::1::::<><><>0<>0<>78dc424a421ca185daf964c2f6846dfd<>res://.godot/imported/slot stuff.png-d7772f433dd37561f844f392344f4538.ctex::
 wrong.png::Texture2D::4441753481722394495::1796614130::1796846900::1::res://Minesweeper_Atlas.png::<><><>0<>0<>4fb4aa504eeec56a4ed24449c315fa96<>res://.godot/imported/wrong.png-5ad33f5a575f7868b2ef12e34126e94b.res::uid://dn3hqp0fbs8io::::res://Minesweeper_Atlas.png
 ::res://Scripts/::1796870356
 Minegrid.gd::GDScript::378167233063828185::1796846838::0::1::::Minegrid<>TileMapLayer<><>0<>0<><>::
 slot new .png::CompressedTexture2D::6584086723574120314::1796870355::1796870356::1::::<><><>0<>0<>2c34d7f1203b6eaceb9a50cbea38a344<>res://.godot/imported/slot new .png-2702fd6908703da8f388401ca785ae7d.ctex::
-::res://temp/::1796870435
+::res://temp/::1797113732
 Box_Orange_Rounded.png::CompressedTexture2D::6632169640580158914::1796869129::1796870391::1::::<><><>0<>0<>331afc4387c1709ba6d44cb47d3d26da<>res://.godot/imported/Box_Orange_Rounded.png-0f9bafc575e43918358e29ef929210da.ctex::
 slot .png::CompressedTexture2D::4650973528091937014::1796869223::1796870420::1::::<><><>0<>0<>a598b51f5ab5c54bb4174ef091da9ce7<>res://.godot/imported/slot .png-0d81389f7c87291bf855a4d25ee449c9.ctex::
 slot base new test.png::CompressedTexture2D::1109404416458500844::1796868325::1796870420::1::::<><><>0<>0<>9396be4fcbb17a4f36058ef3013d6dbb<>res://.godot/imported/slot base new test.png-7b0b983bc2e0cc05b80492bb53d1ab70.ctex::
 slot new .png::CompressedTexture2D::3063251896585362403::1796870435::1796870435::1::::<><><>0<>0<>f789cbeb59af202d908d79bf101a9b01<>res://.godot/imported/slot new .png-c3c795ed70e22ccca8bf47698068793b.ctex::
+slot stuff.png::CompressedTexture2D::3369957533577636688::1797113732::1797113732::1::::<><><>0<>0<>76c597ca2f9c4a3fefc59e0fc110ab99<>res://.godot/imported/slot stuff.png-74cc7a9b6761e055d0db89122d133700.ctex::
