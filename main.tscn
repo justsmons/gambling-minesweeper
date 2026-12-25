@@ -430,8 +430,12 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_yaehf")
 text = "Enter"
 script = ExtResource("13_vivmo")
 
+[node name="MathTimer" type="Timer" parent="Math" unique_id=483562134]
+wait_time = 50.0
+
 [connection signal="mineExploded" from="Control/board/Minegrid" to="Camera2D" method="_on_minegrid_mine_exploded"]
 [connection signal="timeout" from="Control/NinePatchRect2/HealthBar/Timer" to="Control/NinePatchRect2/HealthBar" method="_on_timer_timeout"]
 [connection signal="button_down" from="Math/Button" to="Math/Button" method="_on_button_down"]
 [connection signal="button_up" from="Math/Button" to="." method="_on_button_button_up"]
 [connection signal="button_up" from="Math/Button" to="Math/Button" method="_on_button_up"]
+[connection signal="timeout" from="Math/MathTimer" to="." method="_on_math_timer_timeout"]
