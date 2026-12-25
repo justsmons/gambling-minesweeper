@@ -7,7 +7,7 @@ signal mineExploded
 @export var columns:int
 @export var rows:int
 @export var numberOfMines:int
-
+@export var active:bool = true
 const EXPLOSION = preload("res://explosion.tscn")
 
 var background_width = (21 * rows) + 20
@@ -90,6 +90,8 @@ func _input(event: InputEvent) -> void:
 		return
 	
 	if event.is_action_released("reveal"): # LMB
+		if not enabled:
+			return
 		if currentMineCount == 0 && numberOfMines<=rows*columns:
 			placeMines(cellCoords)
 		elif numberOfMines>rows*columns:

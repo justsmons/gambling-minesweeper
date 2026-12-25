@@ -1,10 +1,25 @@
 extends Node
 var active_adversities: Dictionary = {}
 var adversities:Array = [
-	"Think fast!"
+	"Think fast!",
+	"Preperation Zero",
+	"Liar",
+	"Third Time's The Harm",
+	"Math Class",
+	"Weakling",
+	"Dvd",
+	"Darkness"
 ]
+var mathing:bool = false
+var answer:int
+@onready var math: Control = $Math
+@onready var problem: Label = $Math/Control/Problem
+@onready var minegrid: TileMapLayer = $Control/board/Minegrid
+@onready var text_edit: TextEdit = $Math/TextEdit
 signal adversity_added(name)
 signal adversity_removed(name)
+func _ready() -> void:
+	math.visible = false
 func add_adversity(name: String, duration: float = -1.0) -> void:
 	if active_adversities.has(name):
 		print(name, " is already active!")
@@ -33,3 +48,17 @@ func adversity_update() ->void:
 			remove_adversity(adversity)
 		if active_adversities[adversity]["permanent"]:
 			active_adversities[adversity]["clears_left"] -= 1
+func mathClass() -> void:
+	minegrid.active = false
+	math.visible = true
+	var number1 = randi_range(0,10)
+	var number2 = randi_range(0,10)
+	problem.text = str(number1)+"+"+str(number2)
+	mathing = true
+	answer = number1 + number2
+
+func _on_button_button_up() -> void:
+	if mathing == true:
+		if answer == int(text_edit.text):
+			mathing = false
+			math.visible = false

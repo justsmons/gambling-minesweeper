@@ -6,6 +6,13 @@
 [ext_resource type="Script" uid="uid://c2rvolw1hha31" path="res://Minegrid.gd" id="2_7mycd"]
 [ext_resource type="Texture2D" uid="uid://bqo7vr3f6f3i6" path="res://Assets/3dthingy.png" id="2_lquwl"]
 [ext_resource type="Script" uid="uid://d0n4bh6ed6ltm" path="res://HealthBar.gd" id="5_lquwl"]
+[ext_resource type="Texture2D" uid="uid://cpa25teps31kq" path="res://Assets/line.png" id="7_4c57u"]
+[ext_resource type="Texture2D" uid="uid://2vjw6hdcm6v8" path="res://Assets/reverse3dthingy.png" id="7_ycdy4"]
+[ext_resource type="Texture2D" uid="uid://dx2egpgxgofvf" path="res://Assets/titlebar.png" id="8_efxa6"]
+[ext_resource type="LabelSettings" uid="uid://dxs756fba6ajp" path="res://Assets/tittlebar.tres" id="9_dg77c"]
+[ext_resource type="LabelSettings" uid="uid://ce0t2ydm637yc" path="res://Assets/Tittle.tres" id="10_ycdy4"]
+[ext_resource type="FontFile" uid="uid://d3mygwhnxd3t5" path="res://Assets/W95F.otf" id="12_w48qg"]
+[ext_resource type="Script" uid="uid://7qystld0mc8w" path="res://button.gd" id="13_vivmo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
 texture = ExtResource("1_7mycd")
@@ -129,6 +136,27 @@ font_color = Color(0.6955032, 0.6955031, 0.6955031, 1)
 outline_size = 1
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w48qg"]
+bg_color = Color(0.59607846, 0.59607846, 0.59607846, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vivmo"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r4nwe"]
+bg_color = Color(0.67058825, 0.67058825, 0.67058825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_074og"]
+bg_color = Color(0.67058825, 0.67058825, 0.67058825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ihef"]
+bg_color = Color(0.67058825, 0.67058825, 0.67058825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2cqfq"]
+bg_color = Color(0.67058825, 0.67058825, 0.67058825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yaehf"]
+bg_color = Color(0.67058825, 0.67058825, 0.67058825, 1)
+
 [node name="MonkeyNode_6416" type="Node" unique_id=499736028]
 script = ExtResource("1_5vw27")
 
@@ -244,5 +272,166 @@ text = "100"
 label_settings = SubResource("LabelSettings_lquwl")
 horizontal_alignment = 1
 
+[node name="Math" type="Control" parent="." unique_id=305705979]
+z_index = 1000
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="Math" unique_id=796091428]
+z_index = -2
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 410.0
+offset_bottom = 411.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_w48qg")
+
+[node name="Outside" type="NinePatchRect" parent="Math" unique_id=676252053]
+z_index = -2
+layout_mode = 0
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 410.0
+offset_bottom = 411.0
+texture = ExtResource("2_lquwl")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Outside2" type="NinePatchRect" parent="Math" unique_id=1659684546]
+z_index = -2
+layout_mode = 0
+offset_left = 93.0
+offset_top = 204.0
+offset_right = 215.0
+offset_bottom = 245.0
+texture = ExtResource("7_ycdy4")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="ButtonPressed" type="NinePatchRect" parent="Math" unique_id=1614774634]
+z_index = -2
+layout_mode = 0
+offset_left = 228.0
+offset_top = 204.0
+offset_right = 350.0
+offset_bottom = 245.0
+texture = ExtResource("2_lquwl")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="ButtonNotPressed" type="NinePatchRect" parent="Math" unique_id=1778112595]
+z_index = -2
+layout_mode = 0
+offset_left = 228.0
+offset_top = 204.0
+offset_right = 350.0
+offset_bottom = 245.0
+texture = ExtResource("7_ycdy4")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Control" type="Control" parent="Math" unique_id=319139752]
+anchors_preset = 0
+offset_left = -493.0
+offset_top = 2.0
+offset_right = -453.0
+offset_bottom = 42.0
+
+[node name="Panel3" type="Panel" parent="Math/Control" unique_id=1266923961]
+modulate = Color(0.75686276, 0.75686276, 0.75686276, 1)
+z_index = -1
+layout_mode = 0
+offset_left = 592.0
+offset_top = 115.0
+offset_right = 837.0
+offset_bottom = 172.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vivmo")
+
+[node name="Panel2" type="Panel" parent="Math/Control" unique_id=575777730]
+modulate = Color(0, 0, 0.65882355, 1)
+z_index = -1
+layout_mode = 0
+offset_left = 595.0
+offset_top = 118.0
+offset_right = 834.0
+offset_bottom = 130.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vivmo")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Math/Control" unique_id=1918637662]
+z_index = -1
+layout_mode = 0
+offset_left = 592.0
+offset_top = 115.0
+offset_right = 837.0
+offset_bottom = 172.0
+texture = ExtResource("7_4c57u")
+patch_margin_left = 3
+patch_margin_top = 3
+patch_margin_right = 3
+patch_margin_bottom = 3
+
+[node name="Titlebar" type="Sprite2D" parent="Math/Control" unique_id=239620718]
+z_index = -1
+position = Vector2(814, 124)
+scale = Vector2(0.035937525, 0.035937525)
+texture = ExtResource("8_efxa6")
+
+[node name="Label" type="Label" parent="Math/Control" unique_id=1500834500]
+layout_mode = 0
+offset_left = 599.0
+offset_top = 118.0
+offset_right = 693.0
+offset_bottom = 130.0
+text = "Problem.txt"
+label_settings = ExtResource("9_dg77c")
+
+[node name="Problem" type="Label" parent="Math/Control" unique_id=1750785339]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 130.0
+offset_right = 859.0
+offset_bottom = 169.0
+label_settings = ExtResource("10_ycdy4")
+
+[node name="TextEdit" type="TextEdit" parent="Math" unique_id=1195103135]
+layout_mode = 0
+offset_left = 96.0
+offset_top = 207.0
+offset_right = 212.0
+offset_bottom = 242.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("12_w48qg")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_r4nwe")
+theme_override_styles/focus = SubResource("StyleBoxFlat_074og")
+placeholder_text = "Answer"
+
+[node name="Button" type="Button" parent="Math" unique_id=380525379]
+layout_mode = 0
+offset_left = 231.0
+offset_top = 207.0
+offset_right = 347.0
+offset_bottom = 242.0
+theme_override_fonts/font = ExtResource("12_w48qg")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_7ihef")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_2cqfq")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yaehf")
+text = "Enter"
+script = ExtResource("13_vivmo")
+
 [connection signal="mineExploded" from="Control/board/Minegrid" to="Camera2D" method="_on_minegrid_mine_exploded"]
 [connection signal="timeout" from="Control/NinePatchRect2/HealthBar/Timer" to="Control/NinePatchRect2/HealthBar" method="_on_timer_timeout"]
+[connection signal="button_down" from="Math/Button" to="Math/Button" method="_on_button_down"]
+[connection signal="button_up" from="Math/Button" to="." method="_on_button_button_up"]
+[connection signal="button_up" from="Math/Button" to="Math/Button" method="_on_button_up"]
