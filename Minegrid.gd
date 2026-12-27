@@ -14,6 +14,7 @@ signal gameOver
 @export var timeRemaining: Label
 @export var ExplosionSFX: AudioStreamPlayer2D
 @export var BigExplosionSFX: AudioStreamPlayer2D
+@export var active:bool = true
 
 const EXPLOSION = preload("res://explosion.tscn")
 const GAMEOVEREXPLOSION = preload("res://gameOverExplosion.tscn")
@@ -103,6 +104,8 @@ func _input(event: InputEvent) -> void:
 		return
 	
 	if event.is_action_released("reveal"): # LMB
+		if not enabled:
+			return
 		if currentMineCount == 0 && numberOfMines<=rows*columns:
 			placeMines(cellCoords)
 			boardGenerated.emit()
