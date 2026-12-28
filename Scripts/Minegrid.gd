@@ -16,10 +16,10 @@ signal gameOver
 @export var BigExplosionSFX: AudioStreamPlayer2D
 @export var active:bool = true
 
-const EXPLOSION = preload("res://explosion.tscn")
-const GAMEOVEREXPLOSION = preload("res://gameOverExplosion.tscn")
-const HOLE = preload("res://hole.tscn")
-const STATS = preload("res://RunStats.tscn")
+const EXPLOSION = preload("res://Scenes/explosion.tscn")
+const GAMEOVEREXPLOSION = preload("res://Scenes/gameOverExplosion.tscn")
+const HOLE = preload("res://Scenes/hole.tscn")
+const STATS = preload("res://Scenes/RunStats.tscn")
 
 var background_width = (21 * rows) + 20
 var background_height = (21 * columns) + 63

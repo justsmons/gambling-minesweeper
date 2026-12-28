@@ -24,7 +24,7 @@ func _on_button_down() -> void:
 func _on_button_up() -> void:
 	play_not_clicked.visible = true
 	play_clicked.visible = false
-	get_tree().change_scene_to_file("res://main.tscn")
+	get_tree().change_scene_to_file("res://Scenes/main.tscn")
 
 func _on_options_button_down() -> void:
 	options_clicked.visible = true

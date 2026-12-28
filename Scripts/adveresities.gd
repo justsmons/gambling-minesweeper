@@ -28,8 +28,6 @@ signal adversity_removed(name)
 
 func _ready() -> void:
 	get_tree().node_added.connect(_on_node_added)
-
-
 func _on_node_added(node: Node) -> void:
 	if node.name == "MonkeyNode_6416":
 		math = node.get_node("Math")
