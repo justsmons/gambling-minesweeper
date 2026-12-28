@@ -5,7 +5,7 @@ extends Button
 @onready var options_not_clicked: NinePatchRect = $"../OptionsNotClicked"
 @onready var credits_clicked: NinePatchRect = $"../CreditsClicked"
 @onready var credits_not_clicked: NinePatchRect = $"../CreditsNotClicked"
-@onready var mainScene = preload("res://main.tscn")
+@onready var mainScene = preload("res://Scenes/main.tscn")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

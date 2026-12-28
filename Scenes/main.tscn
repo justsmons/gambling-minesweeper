@@ -504,11 +504,6 @@ volume_db = 3.323
 stream = ExtResource("8_5vw27")
 volume_db = 24.0
 
-[connection signal="addTime" from="Control/board/Minegrid" to="Control/NinePatchRect2/Label2" method="_on_minegrid_add_time"]
-[connection signal="boardGenerated" from="Control/board/Minegrid" to="Control/NinePatchRect2/Label2" method="_on_minegrid_board_generated"]
-[connection signal="gameOver" from="Control/board/Minegrid" to="Camera2D" method="_on_minegrid_game_over"]
-[connection signal="gameOver" from="Control/board/Minegrid" to="Control/board/Minegrid" method="_on_game_over"]
-[connection signal="mineExploded" from="Control/board/Minegrid" to="Camera2D" method="_on_minegrid_mine_exploded"]
 [connection signal="timeout" from="Control/NinePatchRect2/HealthBar/Timer" to="Control/NinePatchRect2/HealthBar" method="_on_timer_timeout"]
 [connection signal="timeout" from="Control/NinePatchRect2/Label2/Timer" to="Control/NinePatchRect2/Label2" method="_on_timer_timeout"]
 [connection signal="button_down" from="Math/Button" to="Math/Button" method="_on_button_down"]
