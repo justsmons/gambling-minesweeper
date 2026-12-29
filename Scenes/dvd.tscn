@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ctcybi28mtpa2"]
+
+[ext_resource type="Script" uid="uid://cl8yqti5m2o1b" path="res://Scenes/dvd.gd" id="1_kur1s"]
+[ext_resource type="Texture2D" uid="uid://dm7skdounhf0b" path="res://Assets/Sprites/debug dvd.png" id="2_idkid"]
+
+[node name="Control" type="Control" unique_id=578148991]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_kur1s")
+
+[node name="DVD" type="Sprite2D" parent="." unique_id=1102774195]
+position = Vector2(172, 192)
+texture = ExtResource("2_idkid")
